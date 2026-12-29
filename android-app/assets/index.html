@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Angkringan Tengah Malam</title>
+  <title>Angkringan Tengah Malam v1.1</title>
   <style>
     :root {
       --bg: #12151f;
@@ -24,13 +24,10 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
-      margin: 0; padding: 0;
-      width: 100%; height: 100%;
-      background: var(--bg);
-      color: var(--cream);
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior: none;
+      overflow-x: hidden; overscroll-behavior: none;
     }
     button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
@@ -38,84 +35,96 @@
     .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
 
     .app {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 6px 8px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-height: 100vh;
+      max-width: 1200px; margin: 0 auto; padding: 6px 8px 8px;
+      display: flex; flex-direction: column; gap: 6px; min-height: 100vh;
     }
 
     /* HUD */
     .hud {
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
       background: linear-gradient(180deg, var(--wood1), var(--wood2));
-      border: 1px solid rgba(245,166,35,0.3);
-      border-radius: 12px;
-      padding: 5px 10px;
+      border: 1px solid rgba(245,166,35,0.3); border-radius: 12px; padding: 5px 10px;
+    }
+    body.fever-on .hud {
+      border-color: #ffd54f;
+      box-shadow: 0 0 18px rgba(245,166,35,0.45);
     }
     .hud-left { display: flex; align-items: center; gap: 7px; }
     .hud-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--amber-soft); line-height: 1.15; }
-    .hud-sub { font-size: 11px; color: var(--dim); display: flex; gap: 5px; align-items: center; }
-    .vip-tag { background: #f5b942; color: #241304; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
-    .sup-tag { background: #e86b7a; color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+    .hud-sub { font-size: 10.5px; color: var(--dim); display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .vip-tag { background: #f5b942; color: #241304; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+    .sup-tag { background: #e86b7a; color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
+    .tier-tag { background: rgba(73,155,106,0.28); border: 1px solid rgba(103,194,138,0.5); color: #b5f5cc; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
     .hud-stats { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .chip { background: #121620; border: 1px solid rgba(255,222,165,0.16); padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+    .chip { background: #121620; border: 1px solid rgba(255,222,165,0.16); padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; }
     .chip.cash { color: #9be0b1; }
     .chip.gems { color: var(--amber-soft); }
+    .chip.combo { background: #3b1e10; border-color: #ff8c42; color: #ffd584; }
+    .chip.fever { background: linear-gradient(135deg, #f59e0b, #dc2626); border-color: #fde68a; color: #fff; }
     .hud-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .hbtn { padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.1); color: var(--cream); }
+    .hbtn { padding: 5px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 700; background: rgba(255,255,255,0.1); color: var(--cream); }
     .hbtn.shop { background: linear-gradient(135deg, #d68524, #b5541e); color: #fff; }
     .hbtn.donate { background: linear-gradient(135deg, #c94b63, #9e3148); color: #fff; }
+    .hbtn.tier { background: linear-gradient(135deg, #2d8a5b, #1d6340); color: #fff; }
     .hbtn.restock { background: #2d7a4d; color: #fff; }
     .hbtn.snd { background: rgba(245,166,35,0.22); border: 1px solid rgba(245,166,35,0.4); color: var(--amber-soft); }
 
+    /* MISSION STRIP */
+    .mission-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: #1a2030; border: 1px solid rgba(245,166,35,0.24); border-radius: 10px; padding: 4px 10px; font-size: 11px;
+    }
+    .mission-bar.done { background: #173324; border-color: #5cd68d; color: #c7f7d8; }
+
     /* 2-COLUMN LANDSCAPE ARENA */
-    .arena {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 8px;
-      flex: 1;
-      align-items: stretch;
-    }
-    @media (orientation: portrait) and (max-width: 600px) {
-      .arena { grid-template-columns: 1fr; }
-    }
+    .arena { display: grid; grid-template-columns: 1.18fr 1fr; gap: 8px; flex: 1; align-items: stretch; }
+    @media (orientation: portrait) and (max-width: 600px) { .arena { grid-template-columns: 1fr; } }
     .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 
-    /* 2D STAGE WITH REAL ARTWORK */
+    /* STAGE */
     .stage {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(245,166,35,0.3);
-      background: #171c28;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 205px;
-      flex: 1;
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(245,166,35,0.3); background: #171c28;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 215px; flex: 1;
     }
+    body.fever-on .stage { border: 2px solid #fbbf24; }
     .stage-img {
       position: absolute; inset: 0;
       background: url('assets/stage-bg.jpg') center 42% / cover no-repeat;
-      filter: brightness(0.78);
+      filter: brightness(0.78); transition: filter 0.35s ease;
     }
-    body.theme-malioboro .stage-img { filter: brightness(0.82) sepia(0.2) saturate(1.25); }
-    body.theme-lentera .stage-img { filter: brightness(0.76) hue-rotate(-14deg) saturate(1.15); }
+    body.theme-malioboro .stage-img { filter: brightness(0.84) sepia(0.2) saturate(1.25); }
+    body.theme-lentera .stage-img { filter: brightness(0.78) hue-rotate(-14deg) saturate(1.15); }
+    .stage.is-blackout .stage-img { filter: brightness(0.14) saturate(0.3); }
     .stage-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(14,17,25,0.45) 0%, rgba(14,17,25,0.12) 38%, rgba(14,12,11,0.78) 100%);
+      background: linear-gradient(180deg, rgba(14,17,25,0.45) 0%, rgba(14,17,25,0.12) 38%, rgba(14,12,11,0.8) 100%);
       pointer-events: none;
     }
     .rain-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
-    .stage.is-raining .rain-svg { opacity: 0.72; }
+    .stage.is-raining .rain-svg { opacity: 0.78; }
 
-    .stage-top { position: relative; z-index: 2; padding: 7px 10px 0; display: flex; align-items: center; gap: 8px; }
+    .stage-top { position: relative; z-index: 3; padding: 7px 10px 0; display: flex; align-items: center; gap: 8px; }
     .prog-track { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.18); overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), #ff7645); transition: width 240ms linear; }
     .ev-pill { background: var(--ember); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+
+    /* CHAOS / FUN INTERACTIVE EVENT OVERLAY INSIDE STAGE */
+    .chaos-banner {
+      position: relative; z-index: 4; margin: 6px 10px 0;
+      padding: 8px 10px; border-radius: 12px;
+      background: rgba(34, 18, 12, 0.94); border: 2px solid #f59e0b;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .chaos-banner.blackout { background: rgba(10, 12, 20, 0.96); border-color: #fde047; }
+    .chaos-banner.busker { background: rgba(22, 34, 28, 0.95); border-color: #6ee7b7; }
+    .chaos-title { font-size: 12px; font-weight: 800; color: #fde68a; }
+    .chaos-desc { font-size: 10.5px; color: #e5d8c5; }
+    .chaos-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .cbtn { padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; }
+    .cbtn.sec { background: rgba(255,255,255,0.16); color: #faf2e1; }
 
     .seats { position: relative; z-index: 2; padding: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .seat-empty {
@@ -126,6 +135,15 @@
       background: rgba(250,242,225,0.97); color: var(--ink);
       border: 2px solid #8a5b35; border-radius: 12px; padding: 7px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    .guest-card.boss {
+      background: linear-gradient(180deg, #fff5d6, #f7df9c);
+      border: 2.5px solid #d97706;
+      box-shadow: 0 0 18px rgba(245,158,11,0.55);
+    }
+    .boss-badge {
+      display: inline-block; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 5px;
+      background: #b45309; color: #fffbeb; margin-bottom: 3px; letter-spacing: 0.03em;
     }
     .guest-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
     .guest-av { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1.5px solid #7b4e2d; flex-shrink: 0; background: #261e20; }
@@ -145,7 +163,6 @@
 
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 
     .tile-btn {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
@@ -158,6 +175,7 @@
       font-size: 10.5px; font-weight: 700; color: var(--cream);
     }
     .grill-bed { background: #271510; border: 1px solid rgba(232,93,52,0.42); border-radius: 10px; padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    body.fever-on .grill-bed { background: #3b1c0e; border-color: #fbbf24; }
     .gslot {
       min-height: 48px; border-radius: 8px; padding: 5px 6px; text-align: left;
       background: rgba(0,0,0,0.45); border: 1px dashed rgba(255,190,130,0.22);
@@ -186,7 +204,6 @@
     .warmer-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; color: var(--dim); min-height: 20px; align-items: center; }
     .wchip { padding: 2px 7px; border-radius: 6px; background: rgba(245,166,35,0.2); border: 1px solid rgba(245,166,35,0.4); color: var(--amber-soft); font-weight: 700; font-size: 10.5px; }
 
-    /* AD DOCK */
     .ad-dock {
       border-radius: 10px; background: #161a26; border: 1px solid rgba(255,224,175,0.15);
       padding: 5px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--dim);
@@ -199,7 +216,7 @@
       display: flex; align-items: center; justify-content: center; padding: 10px; overflow-y: auto;
     }
     .mcard {
-      width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto;
       background: #1f1c22; border: 1px solid rgba(245,166,35,0.38); border-radius: 16px; padding: 14px 16px;
       color: var(--cream); box-shadow: 0 18px 42px rgba(0,0,0,0.65);
     }
@@ -214,14 +231,15 @@
     .scard { padding: 9px; border-radius: 11px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font-size: 11.5px; }
     .scard.hi { background: rgba(245,166,35,0.14); border-color: rgba(245,166,35,0.55); }
     .scard.pink { background: rgba(201,75,99,0.16); border-color: rgba(232,107,122,0.55); }
+    .scard.green { background: rgba(45,138,91,0.18); border-color: rgba(92,214,141,0.55); }
     .choice { width: 100%; text-align: left; padding: 9px 11px; border-radius: 10px; background: #fffaf0; border: 2px solid #c59b6d; color: var(--ink); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
     .inp { flex: 1; padding: 6px 9px; border-radius: 8px; background: #121620; border: 1px solid rgba(255,224,175,0.25); color: #fff; font-size: 12px; }
 
-    /* TOASTS */
-    .toasts { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 4px; align-items: center; pointer-events: none; width: min(88vw, 380px); }
+    .toasts { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 4px; align-items: center; pointer-events: none; width: min(88vw, 400px); }
     .toast { padding: 6px 12px; border-radius: 99px; background: #1a1513; border: 1px solid var(--amber); color: var(--cream); font-size: 11.5px; font-weight: 700; text-align: center; }
     .toast.good { border-color: #67c28a; color: #c4f7d6; }
     .toast.warn { border-color: var(--ember); color: #ffd4c6; }
+    .toast.fever { background: #7c2d12; border-color: #fde047; color: #fef08a; }
   </style>
 </head>
 <body class="theme-klasik">
@@ -232,8 +250,9 @@
       <div class="hud-left">
         <span style="font-size:18px;">🏮</span>
         <div>
-          <div style="display:flex;align-items:center;gap:5px;">
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
             <h1 class="hud-title">Angkringan Tengah Malam</h1>
+            <span id="hud-tier" class="tier-tag">Lv.1 Gerobak</span>
             <span id="hud-vip" class="vip-tag hidden">👑 VIP</span>
             <span id="hud-sup" class="sup-tag hidden">💖 SUPPORTER</span>
           </div>
@@ -246,15 +265,17 @@
       </div>
 
       <div class="hud-stats">
+        <span id="hud-combo" class="chip combo hidden">🔥 COMBO x2</span>
         <span class="chip cash mono">💵 <span id="hud-cash">Rp 95.000</span></span>
         <span class="chip gems mono">💎 <span id="hud-gems">20</span></span>
         <span class="chip mono">⭐ <span id="hud-rep">15</span></span>
       </div>
 
       <nav class="hud-nav">
-        <button id="btn-shop" type="button" class="hbtn shop">🛍️ Toko &amp; VIP</button>
-        <button id="btn-donate" type="button" class="hbtn donate">💖 Donasi</button>
+        <button id="btn-tier" type="button" class="hbtn tier">🏪 Naik Kelas</button>
         <button id="btn-upgrades" type="button" class="hbtn">🛠️ Upgrade</button>
+        <button id="btn-shop" type="button" class="hbtn shop">🛍️ Toko</button>
+        <button id="btn-donate" type="button" class="hbtn donate">💖 Donasi</button>
         <button id="btn-stories" type="button" class="hbtn">📖 Warga</button>
         <button id="btn-emergency" type="button" class="hbtn restock">📺 Restok</button>
         <button id="btn-end-early" type="button" class="hbtn hidden">🌙 Tutup</button>
@@ -263,14 +284,20 @@
       </nav>
     </header>
 
+    <!-- DAILY MISSION BAR -->
+    <div id="mission-bar" class="mission-bar">
+      <span id="mission-text">🎯 Misi Malam Ini: Layani 5 pelanggan (0/5)</span>
+      <span id="mission-reward" class="mono" style="color:var(--amber-soft);font-weight:800;">Hadiah: 💎 +10 Bara Emas</span>
+    </div>
+
     <main class="arena">
-      <!-- LEFT: STAGE + CUSTOMERS + ETALASE + ADS -->
+      <!-- LEFT: STAGE + CHAOS EVENTS + CUSTOMERS + ETALASE + ADS -->
       <section class="col">
         <div id="stage-box" class="stage">
           <div class="stage-img"></div>
           <div class="stage-scrim"></div>
           <svg class="rain-svg" viewBox="0 0 640 240" preserveAspectRatio="none" aria-hidden="true">
-            <g stroke="#b9d6ff" stroke-width="1.3" stroke-linecap="round">
+            <g stroke="#b9d6ff" stroke-width="1.4" stroke-linecap="round">
               <line x1="60" y1="15" x2="50" y2="42"/><line x1="150" y1="30" x2="140" y2="58"/>
               <line x1="250" y1="12" x2="240" y2="38"/><line x1="360" y1="22" x2="350" y2="48"/>
               <line x1="470" y1="14" x2="460" y2="42"/><line x1="570" y1="26" x2="560" y2="54"/>
@@ -279,14 +306,18 @@
           </svg>
           <div class="stage-top">
             <div class="prog-track"><div id="night-progress" class="prog-fill"></div></div>
-            <span id="stage-event" class="ev-pill hidden">🔥 Event!</span>
+            <span id="stage-event" class="ev-pill hidden">🔥 FEVER 2X!</span>
           </div>
+
+          <!-- INTERACTIVE FUN CHAOS EVENT BANNER (Kucing Oren / Mati Lampu / Pengamen) -->
+          <div id="chaos-slot"></div>
+
           <div id="seats-grid" class="seats"></div>
         </div>
 
         <div class="panel">
           <div class="phead">
-            <h2>🍙 Etalase Cepat <span class="psub">(Tap sajikan)</span></h2>
+            <h2>🍙 Etalase Cepat <span class="psub">(Tap langsung sajikan)</span></h2>
             <span class="psub">🍽️ Hangat: <strong id="warmer-count" class="mono">0/3</strong></span>
           </div>
           <div id="etalase-list" class="grid2"></div>
@@ -335,7 +366,7 @@
 
   <script>
     /* ========================================================================
-       1. DUAL NATIVE AUDIO ENGINE (16-bit WAV + WebAudio Buffer — 0% CPU Loop!)
+       1. NATIVE DUAL AUDIO ENGINE (16-bit WAV + WebAudio Buffer — Cool CPU)
        ======================================================================== */
     const AUDIO_SR = 22050;
     function synthToneSamples(notes, totalSec, sr = AUDIO_SR) {
@@ -398,70 +429,49 @@
           bell: synthToneSamples([{f:784,t:0,d:0.14,v:0.55},{f:1046.5,t:0.07,d:0.22,v:0.5}], 0.32),
           coin: synthToneSamples([{f:988,t:0,d:0.1,v:0.65},{f:1318.5,t:0.07,d:0.2,v:0.65}], 0.3),
           perfect: synthToneSamples([{f:523,t:0,d:0.13,v:0.6},{f:659,t:0.07,d:0.13,v:0.6},{f:784,t:0.14,d:0.24,v:0.65}], 0.4),
+          fever: synthToneSamples([{f:523,t:0,d:0.1,v:0.65},{f:659,t:0.07,d:0.1,v:0.65},{f:784,t:0.14,d:0.1,v:0.65},{f:1046.5,t:0.21,d:0.28,v:0.75}], 0.5),
+          alert: synthToneSamples([{f:440,t:0,d:0.12,v:0.6},{f:330,t:0.12,d:0.15,v:0.6}], 0.3),
           burn: synthToneSamples([{f:190,t:0,d:0.16,v:0.55},{f:135,t:0.1,d:0.2,v:0.55}], 0.32),
           sizzle: synthToneSamples([{noise:true,t:0,d:0.26,v:0.48}], 0.28),
         };
         this.bgmSamples = synthBgmSamples();
         try {
           Object.keys(this.sfxSamples).forEach((k) => { const a = new Audio(wav16Url(this.sfxSamples[k])); a.preload = 'auto'; a.playsInline = true; this.pool[k] = a; });
-          this.bgm = new Audio(wav16Url(this.bgmSamples)); this.bgm.loop = true; this.bgm.playsInline = true; this.bgm.volume = 0.55;
+          this.bgm = new Audio(wav16Url(this.bgmSamples)); this.bgm.loop = true; this.bgm.playsInline = true; this.bgm.volume = 0.5;
         } catch { this.useWA = true; }
       }
-      unlockWA() {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-          if (!this.wc) this.wc = new AC();
-          if (this.wc.state === 'suspended') this.wc.resume().catch(() => {});
-          return this.wc;
-        } catch { return null; }
-      }
-      startWABgm() {
-        if (!this.on || this.waBgm) return;
-        const c = this.unlockWA(); if (!c || !this.bgmSamples) return;
-        const b = c.createBuffer(1, this.bgmSamples.length, AUDIO_SR); b.copyToChannel(this.bgmSamples, 0);
-        const s = c.createBufferSource(); s.buffer = b; s.loop = true;
-        const g = c.createGain(); g.gain.value = 0.48; s.connect(g); g.connect(c.destination); s.start(0);
-        this.waBgm = s;
-      }
+      unlockWA() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!this.wc) this.wc = new AC(); if (this.wc.state === 'suspended') this.wc.resume().catch(() => {}); return this.wc; } catch { return null; } }
+      startWABgm() { if (!this.on || this.waBgm) return; const c = this.unlockWA(); if (!c || !this.bgmSamples) return; const b = c.createBuffer(1, this.bgmSamples.length, AUDIO_SR); b.copyToChannel(this.bgmSamples, 0); const s = c.createBufferSource(); s.buffer = b; s.loop = true; const g = c.createGain(); g.gain.value = 0.45; s.connect(g); g.connect(c.destination); s.start(0); this.waBgm = s; }
       stopWABgm() { if (this.waBgm) { try { this.waBgm.stop(); } catch {} this.waBgm = null; } }
-      playWASfx(k) {
-        const c = this.unlockWA(), smp = this.sfxSamples[k]; if (!c || !smp) return;
-        let b = this.waBufs[k]; if (!b) { b = c.createBuffer(1, smp.length, AUDIO_SR); b.copyToChannel(smp, 0); this.waBufs[k] = b; }
-        const s = c.createBufferSource(); s.buffer = b;
-        const g = c.createGain(); g.gain.value = 0.72; s.connect(g); g.connect(c.destination); s.start(0);
-      }
-      startBgm() {
-        if (!this.on) return; this.init(); this.unlockWA();
-        if (this.useWA || !this.bgm) { this.startWABgm(); return; }
-        if (this.bgm.paused) this.bgm.play().catch(() => { this.useWA = true; this.startWABgm(); });
-      }
-      play(k) {
-        if (!this.on) return; this.init(); this.unlockWA();
-        if (this.useWA || !this.pool[k]) { this.playWASfx(k); return; }
-        const a = this.pool[k]; a.currentTime = 0; a.volume = 0.75;
-        a.play().catch(() => { this.useWA = true; this.playWASfx(k); });
-      }
-      setOn(v) {
-        this.on = Boolean(v);
-        if (!this.on) { if (this.bgm) this.bgm.pause(); this.stopWABgm(); }
-        else { this.startBgm(); this.play('perfect'); }
-      }
+      playWASfx(k) { const c = this.unlockWA(), smp = this.sfxSamples[k]; if (!c || !smp) return; let b = this.waBufs[k]; if (!b) { b = c.createBuffer(1, smp.length, AUDIO_SR); b.copyToChannel(smp, 0); this.waBufs[k] = b; } const s = c.createBufferSource(); s.buffer = b; const g = c.createGain(); g.gain.value = 0.72; s.connect(g); g.connect(c.destination); s.start(0); }
+      startBgm() { if (!this.on) return; this.init(); this.unlockWA(); if (this.useWA || !this.bgm) { this.startWABgm(); return; } if (this.bgm.paused) this.bgm.play().catch(() => { this.useWA = true; this.startWABgm(); }); }
+      play(k) { if (!this.on) return; this.init(); this.unlockWA(); if (this.useWA || !this.pool[k]) { this.playWASfx(k); return; } const a = this.pool[k]; a.currentTime = 0; a.volume = 0.75; a.play().catch(() => { this.useWA = true; this.playWASfx(k); }); }
+      setOn(v) { this.on = Boolean(v); if (!this.on) { if (this.bgm) this.bgm.pause(); this.stopWABgm(); } else { this.startBgm(); this.play('perfect'); } }
     }
     const audio = new NativeAudio();
 
     /* ========================================================================
-       2. DATA (Menus, Characters with Real Art, Stories, Upgrades, Shop & Donations)
+       2. BUSINESS TIERS (Naik Kelas Usaha!) + MENUS + CHARACTERS + MISSIONS
        ======================================================================== */
+    const BUSINESS_TIERS = [
+      { level: 1, short: 'Lv.1 Gerobak', name: 'Gerobak Pinggir Gang', price: 0, minRep: 0, priceMult: 1.0, patBonus: 0, perk: 'Awal merintis di bawah bohlam kuning.' },
+      { level: 2, short: 'Lv.2 Lesehan', name: 'Angkringan Lesehan Lampu Hias', price: 160000, minRep: 35, priceMult: 1.18, patBonus: 0.1, unlockMenu: 'sate_kulit', perk: '+18% harga jual semua menu & buka menu Sate Kulit Krispi!' },
+      { level: 3, short: 'Lv.3 Kedai Kota', name: 'Kedai Angkringan Kota', price: 360000, minRep: 85, priceMult: 1.35, patBonus: 0.2, unlockMenu: 'susu_jahe', perk: '+35% harga jual semua menu & buka menu Susu Jahe Madu!' },
+      { level: 4, short: 'Lv.4 Legend', name: 'Angkringan Legend Nusantara', price: 720000, minRep: 160, priceMult: 1.55, patBonus: 0.35, perk: '+55% harga jual, pelanggan jauh lebih sabar & tip meledak!' },
+    ];
+
     const MENU = {
       nasi_kucing: { id: 'nasi_kucing', name: 'Nasi Kucing', station: 'etalase', price: 5000, stockKey: 'nasi_kucing', icon: '🍙' },
       gorengan: { id: 'gorengan', name: 'Mendoan', station: 'etalase', price: 4000, stockKey: 'gorengan', icon: '🥟' },
-      sate_usus: { id: 'sate_usus', name: 'Sate Usus', station: 'grill', price: 7000, stockKey: 'sate_usus', cookTime: 5.5, icon: '🍢' },
-      sate_puyuh: { id: 'sate_puyuh', name: 'Sate Puyuh', station: 'grill', price: 8000, stockKey: 'sate_puyuh', cookTime: 6.2, icon: '🥚' },
-      tempe_bacem: { id: 'tempe_bacem', name: 'Bacem Bakar', station: 'grill', price: 6500, stockKey: 'tempe_bacem', cookTime: 4.8, icon: '🟫' },
-      sate_taichan: { id: 'sate_taichan', name: 'Taichan Matah', station: 'grill', price: 12000, stockKey: 'sate_taichan', cookTime: 6.0, unlockedBy: 'recipe_taichan', icon: '🔥' },
+      sate_usus: { id: 'sate_usus', name: 'Sate Usus', station: 'grill', price: 7000, stockKey: 'sate_usus', cookTime: 5.4, icon: '🍢' },
+      sate_puyuh: { id: 'sate_puyuh', name: 'Sate Puyuh', station: 'grill', price: 8000, stockKey: 'sate_puyuh', cookTime: 6.0, icon: '🥚' },
+      tempe_bacem: { id: 'tempe_bacem', name: 'Bacem Bakar', station: 'grill', price: 6500, stockKey: 'tempe_bacem', cookTime: 4.7, icon: '🟫' },
+      sate_kulit: { id: 'sate_kulit', name: 'Sate Kulit', station: 'grill', price: 10500, stockKey: 'sate_kulit', cookTime: 5.2, minTier: 2, icon: '🍗' },
+      sate_taichan: { id: 'sate_taichan', name: 'Taichan Matah', station: 'grill', price: 12000, stockKey: 'sate_taichan', cookTime: 5.8, unlockedBy: 'recipe_taichan', icon: '🔥' },
       es_teh: { id: 'es_teh', name: 'Teh Poci', station: 'brew', price: 5000, stockKey: 'minuman_dasar', recipe: ['teh', 'gula'], icon: '🍵' },
       wedang_jahe: { id: 'wedang_jahe', name: 'Wedang Jahe', station: 'brew', price: 9000, stockKey: 'minuman_dasar', recipe: ['jahe', 'gula', 'air'], icon: '🫚' },
       kopi_joss: { id: 'kopi_joss', name: 'Kopi Joss', station: 'brew', price: 11000, stockKey: 'minuman_dasar', recipe: ['kopi', 'gula', 'arang'], icon: '☕' },
+      susu_jahe: { id: 'susu_jahe', name: 'Susu Jahe', station: 'brew', price: 12500, stockKey: 'minuman_dasar', recipe: ['jahe', 'gula', 'arang'], minTier: 3, icon: '🥛' },
       wedang_uwuh: { id: 'wedang_uwuh', name: 'Wedang Uwuh', station: 'brew', price: 14000, stockKey: 'minuman_dasar', recipe: ['jahe', 'teh', 'gula', 'air'], unlockedBy: 'recipe_uwuh', icon: '🌺' },
     };
     const ING = [
@@ -475,6 +485,7 @@
       { key: 'sate_puyuh', name: 'Sate Puyuh', qty: 5, price: 17000, icon: '🥚' },
       { key: 'tempe_bacem', name: 'Tempe Bacem', qty: 5, price: 12500, icon: '🟫' },
       { key: 'minuman_dasar', name: 'Bahan Minuman', qty: 6, price: 14000, icon: '☕' },
+      { key: 'sate_kulit', name: 'Sate Kulit', qty: 5, price: 18000, minTier: 2, icon: '🍗' },
       { key: 'sate_taichan', name: 'Taichan Matah', qty: 4, price: 19000, unlockedBy: 'recipe_taichan', icon: '🔥' },
     ];
     const WEATHERS = [
@@ -489,6 +500,9 @@
       rara: { id: 'rara', name: 'Kak Rara', role: 'Food Vlogger', avatar: 'assets/char-rara.svg', bio: 'Pemburu kuliner hidden gem!' },
       darto: { id: 'darto', name: 'Pak Darto', role: 'Sesepuh', avatar: 'assets/char-darto.svg', bio: 'Pemilik resep rahasia Wedang Uwuh.' },
       kevin: { id: 'kevin', name: 'Mas Kevin', role: 'Musisi Indie', avatar: 'assets/char-kevin.svg', bio: 'Penulis lagu di bawah bohlam kuning.' },
+    };
+    const CRITIC_BOSS = {
+      id: 'critic', name: 'Chef Hendra', role: 'Kritikus Galak!', avatar: 'assets/char-darto.svg', isBoss: true,
     };
     const STORIES = [
       { id: 'bima_1', charId: 'bima', minDay: 1, title: 'Orderan Fiktif Jam 11 Malam', lines: ['Mas Bima menghela napas, jaketnya basah embun.', '"Tadi kena cancel sepihak... Untung gerobakmu masih buka, Mas."'], choices: [{ text: '"Minum hangat dulu Mas, rezeki nggak ke mana."', reply: '"Makasih Mas! Besok aku ajak teman pangkalan ke sini!"', hearts: 2, rep: 12, cash: 10000 }, { text: '"Duduk santai aja, anggap rumah sendiri."', reply: '"Angkringan paling nyaman se-kota! Nih tip lebih buat arang."', hearts: 2, rep: 9, cash: 15000 }] },
@@ -515,31 +529,42 @@
       { id: 'gems_180', name: '180 Bara Emas', badge: '+20% BONUS', price: 25000, icon: '✨', oneTime: false, desc: 'Paket hemat kolektor.', rewards: { gems: 180 } },
     ];
     const DONATION_PACKS = [
-      { id: 'don_kopi', name: 'Traktir Kopi Developer', badge: 'DONASI', price: 10000, icon: '☕', desc: 'Dukung pengembangan cerita & fitur baru! Dapat lencana 💖 Supporter + 15 Bara Emas.', rewards: { supporter: true, gems: 15 } },
-      { id: 'don_sate', name: 'Traktir Sate & Wedang', badge: 'APRESIASI', price: 25000, icon: '🍢', desc: 'Terima kasih banyak! Dapat lencana 💖 Supporter + 40 Bara Emas + Rp 50.000 kas.', rewards: { supporter: true, gems: 40, cash: 50000 } },
-      { id: 'don_penuh', name: 'Dukungan Juragan Sultan', badge: 'SULTAN', price: 50000, icon: '💖', desc: 'Dukungan luar biasa untuk update game! Dapat 💖 Supporter + 100 Bara Emas.', rewards: { supporter: true, gems: 100, cash: 100000 } },
+      { id: 'don_kopi', name: 'Traktir Kopi Developer', badge: 'DONASI', price: 10000, icon: '☕', desc: 'Dukung update fitur baru! Dapat 💖 Supporter + 15 Bara Emas.', rewards: { supporter: true, gems: 15 } },
+      { id: 'don_sate', name: 'Traktir Sate & Wedang', badge: 'APRESIASI', price: 25000, icon: '🍢', desc: 'Terima kasih! Dapat 💖 Supporter + 40 Bara Emas + Rp 50.000 kas.', rewards: { supporter: true, gems: 40, cash: 50000 } },
+      { id: 'don_penuh', name: 'Dukungan Juragan Sultan', badge: 'SULTAN', price: 50000, icon: '💖', desc: 'Dukungan luar biasa! Dapat 💖 Supporter + 100 Bara Emas + Rp 100.000.', rewards: { supporter: true, gems: 100, cash: 100000 } },
     ];
     const VOUCHERS = { ANGKRINGAN2026: { label: 'Bonus Pembukaan', cash: 45000, gems: 25 }, KOPIJOSS: { label: 'Traktiran Bara', cash: 25000, gems: 15 } };
     const PAY_METHODS = [{ id: 'gplay', label: '▶️ Google Play / QRIS' }, { id: 'gopay', label: '💚 GoPay / ShopeePay' }, { id: 'dana', label: '💙 DANA / OVO' }, { id: 'va', label: '🏦 VA BCA / Mandiri' }];
 
     /* ========================================================================
-       3. STATE & COOL 4Hz ENGINE
+       3. STATE & EXCITING 4Hz ENGINE (Combo/Fever, Chaos Events, Boss, Missions)
        ======================================================================== */
     const SAVE_KEY = 'angkringan_mobile_v1';
     function defState() {
       return {
-        day: 1, cash: 95000, gems: 20, rep: 15, vip: false, supporter: false,
+        day: 1, tier: 1, cash: 95000, gems: 20, rep: 15, vip: false, supporter: false,
         theme: 'klasik', themes: ['klasik'], recipes: [], stories: [], vouchers: [], oneTime: [], txs: [],
         hearts: { bima: 1, nisa: 1, rara: 0, darto: 0, kevin: 0 },
         upgrades: { grill_cast_iron: 0, bamboo_blower: 0, copper_kettle: 0, rain_canopy: 0, assistant_tono: 0 },
-        stock: { nasi_kucing: 8, gorengan: 8, sate_usus: 8, sate_puyuh: 6, tempe_bacem: 6, minuman_dasar: 10, sate_taichan: 0 },
+        stock: { nasi_kucing: 8, gorengan: 8, sate_usus: 8, sate_puyuh: 6, tempe_bacem: 6, sate_kulit: 0, minuman_dasar: 10, sate_taichan: 0 },
         soundOn: true,
       };
     }
-    function loadState() { try { const r = localStorage.getItem(SAVE_KEY); if (!r) return defState(); const p = JSON.parse(r), b = defState(); return { ...b, ...p, hearts: { ...b.hearts, ...p.hearts }, upgrades: { ...b.upgrades, ...p.upgrades }, stock: { ...b.stock, ...p.stock } }; } catch { return defState(); } }
+    function loadState() {
+      try {
+        const r = localStorage.getItem(SAVE_KEY); if (!r) return defState();
+        const p = JSON.parse(r), b = defState();
+        return { ...b, ...p, hearts: { ...b.hearts, ...p.hearts }, upgrades: { ...b.upgrades, ...p.upgrades }, stock: { ...b.stock, ...p.stock } };
+      } catch { return defState(); }
+    }
     function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {} }
     function rp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
-    function unlocked(x) { return !x.unlockedBy || state.recipes.includes(x.unlockedBy); }
+    function currentTier() { return BUSINESS_TIERS.find((t) => t.level === (state.tier || 1)) || BUSINESS_TIERS[0]; }
+    function unlocked(x) {
+      if (x.minTier && (state.tier || 1) < x.minTier) return false;
+      if (x.unlockedBy && !state.recipes.includes(x.unlockedBy)) return false;
+      return true;
+    }
 
     let state = loadState();
     audio.on = state.soundOn;
@@ -547,8 +572,21 @@
     let phase = 'prep', paused = false, elapsed = 0;
     let weather = WEATHERS[(state.day - 1) % WEATHERS.length];
     let seats = [null, null, null], grill = [], cup = [], warmer = [];
-    let spawnT = 1.0, assistT = 4.0, activeEv = null, evDone = false, stDone = false, timer = null;
-    let stats = { served: 0, missed: 0, gross: 0, perf: 0, tip: 0, story: 0, doubled: false };
+    let spawnT = 0.8, assistT = 4.0, timer = null;
+    let combo = 0, feverLeft = 0, buskerBuffLeft = 0;
+    let chaosEvent = null, chaosCooldown = 14, bossSpawned = false, stDone = false;
+    let mission = null;
+    let stats = { served: 0, missed: 0, perfects: 0, maxCombo: 0, gross: 0, perf: 0, tip: 0, story: 0, bonus: 0, doubled: false };
+
+    function createMissionForDay(day) {
+      const pool = [
+        { type: 'served', target: Math.min(9, 4 + day), progress: 0, rewardGems: 10, label: (m) => `Layani ${m.target} pelanggan malam ini (${m.progress}/${m.target})` },
+        { type: 'combo', target: 3, progress: 0, rewardGems: 12, label: (m) => `Capai Combo Streak x${m.target} tanpa gagal (${m.progress}/${m.target})` },
+        { type: 'perfect', target: 2, progress: 0, rewardGems: 12, label: (m) => `Angkat ${m.target} sate Matang Sempurna (${m.progress}/${m.target})` },
+      ];
+      return { ...pool[(day - 1) % pool.length], completed: false };
+    }
+    mission = createMissionForDay(state.day);
 
     function initGrill() { grill = Array.from({ length: 4 + (state.upgrades.grill_cast_iron || 0) }, () => null); }
     initGrill();
@@ -563,22 +601,94 @@
       const box = document.getElementById('toasts');
       if (box.children.length >= 2) box.firstElementChild.remove();
       const d = document.createElement('div'); d.className = 'toast ' + cls; d.textContent = msg;
-      box.appendChild(d); setTimeout(() => d.remove(), 2200);
+      box.appendChild(d); setTimeout(() => d.remove(), 2300);
+    }
+
+    function updateMission(type, val, isMax = false) {
+      if (!mission || mission.completed || mission.type !== type) return;
+      mission.progress = isMax ? Math.max(mission.progress, val) : mission.progress + val;
+      if (mission.progress >= mission.target) {
+        mission.progress = mission.target;
+        mission.completed = true;
+        state.gems += mission.rewardGems;
+        saveState();
+        audio.play('fever');
+        toast(`🎯 MISI SELESAI! Hadiah 💎 +${mission.rewardGems} Bara Emas!`, 'fever');
+      }
+      renderMission();
     }
 
     function startNight() {
       phase = 'live'; paused = false; elapsed = 0; seats = [null, null, null]; cup = []; warmer = []; initGrill();
-      spawnT = 0.8; assistT = 4.0; activeEv = null; evDone = false; stDone = false;
-      stats = { served: 0, missed: 0, gross: 0, perf: 0, tip: 0, story: 0, doubled: false };
+      spawnT = 0.7; assistT = 4.0; combo = 0; feverLeft = 0; buskerBuffLeft = 0;
+      chaosEvent = null; chaosCooldown = 13 + Math.random() * 6; bossSpawned = false; stDone = false;
+      mission = createMissionForDay(state.day);
+      stats = { served: 0, missed: 0, perfects: 0, maxCombo: 0, gross: 0, perf: 0, tip: 0, story: 0, bonus: 0, doubled: false };
+      document.body.classList.remove('fever-on');
       audio.startBgm(); audio.play('sizzle');
       if (timer) clearInterval(timer);
       timer = setInterval(tick, TICK_MS);
       renderAll();
-      toast(`🏮 Malam ke-${state.day} buka! Angkat sate di zona hijau!`, 'good');
+      toast(`🏮 Malam ke-${state.day} buka! Kejar Combo x4 buat FEVER 2X!`, 'good');
     }
+
     function finishNight() {
-      phase = 'recap'; if (timer) { clearInterval(timer); timer = null; }
+      phase = 'recap';
+      chaosEvent = null; feverLeft = 0;
+      document.body.classList.remove('fever-on');
+      if (timer) { clearInterval(timer); timer = null; }
       saveState(); renderAll(); openRecap();
+    }
+
+    /* --- FUN CHAOS EVENTS (Kucing Oren, Mati Lampu, Pengamen) --- */
+    function triggerChaosEvent() {
+      const types = ['cat', 'blackout', 'busker'];
+      const pick = types[Math.floor(Math.random() * types.length)];
+      audio.play('alert');
+      if (pick === 'cat') {
+        chaosEvent = { type: 'cat', timer: 7.5 };
+        toast('🐱 KUCING OREN mengincar sate di gerobak! Cepat tap!', 'warn');
+      } else if (pick === 'blackout') {
+        chaosEvent = { type: 'blackout', tapsLeft: 3, timer: 9.0 };
+        toast('⚡ MATI LAMPU! Tarik genset 3x secepatnya!', 'warn');
+      } else {
+        chaosEvent = { type: 'busker', timer: 8.5 };
+        toast('🎸 Pengamen jalanan mampir menghibur pelanggan!', 'good');
+      }
+      renderChaos();
+    }
+
+    function handleChaosAction(action) {
+      if (!chaosEvent) return;
+      if (chaosEvent.type === 'cat') {
+        chaosEvent = null;
+        state.cash += 15000; stats.bonus += 15000; state.rep += 4;
+        audio.play('perfect');
+        toast('🐱 Kucing Oren kenyang & jadi maskot lucu! +Rp 15.000 & ⭐+4!', 'good');
+      } else if (chaosEvent.type === 'blackout') {
+        chaosEvent.tapsLeft -= 1;
+        audio.play('sizzle');
+        if (chaosEvent.tapsLeft <= 0) {
+          chaosEvent = null;
+          state.rep += 6; state.cash += 10000; stats.bonus += 10000;
+          audio.play('fever');
+          toast('💡 GENSET NYALA! Pelanggan tepuk tangan (+Rp 10.000)!', 'good');
+        }
+      } else if (chaosEvent.type === 'busker') {
+        if (action === 'pay' && state.cash >= 5000) {
+          state.cash -= 5000; buskerBuffLeft = 20;
+          seats.forEach((g) => { if (g) g.patience = Math.min(100, g.patience + 30); });
+          audio.play('perfect');
+          toast('🎸 Musik syahdu! Semua pembeli +30% sabar & +15% tip!', 'good');
+        } else {
+          audio.play('click');
+          toast('🎸 Pengamen pamit dengan sopan.');
+        }
+        chaosEvent = null;
+      }
+      saveState();
+      renderChaos();
+      renderHud();
     }
 
     function tick() {
@@ -587,23 +697,61 @@
       elapsed += dt;
       if (elapsed >= NIGHT_SEC) { finishNight(); return; }
 
-      if (!evDone && elapsed > 34) {
-        evDone = true;
-        activeEv = Math.random() < 0.5 ? { id: 'rush', label: '🔥 Rombongan! +20% Tip', tip: 0.2 } : { id: 'cozy', label: '🍃 Malam Syahdu +10% Tip', tip: 0.1 };
-        const el = document.getElementById('stage-event'); el.textContent = activeEv.label; el.classList.remove('hidden');
-        toast(activeEv.label, 'good');
+      // Fever & Busker timers
+      if (feverLeft > 0) {
+        feverLeft = Math.max(0, feverLeft - dt);
+        if (feverLeft === 0) {
+          document.body.classList.remove('fever-on');
+          toast('🔥 Demam Malam selesai — jaga Combo lagi!');
+        }
+      }
+      if (buskerBuffLeft > 0) buskerBuffLeft = Math.max(0, buskerBuffLeft - dt);
+
+      // Chaos event countdown / spawn
+      if (chaosEvent) {
+        chaosEvent.timer -= dt;
+        if (chaosEvent.timer <= 0) {
+          if (chaosEvent.type === 'cat') {
+            // Cat steals a skewer!
+            const activeSlot = grill.findIndex((s) => s && !s.burnt);
+            if (activeSlot !== -1) { grill[activeSlot] = null; renderGrill(); }
+            else if (state.stock.sate_usus > 0) { state.stock.sate_usus--; renderStations(); }
+            audio.play('burn');
+            toast('😹 Telat! Kucing Oren kabur bawa 1 tusuk sate!', 'warn');
+          } else if (chaosEvent.type === 'blackout') {
+            seats.forEach((g) => { if (g) g.patience = Math.max(5, g.patience - 22); });
+            audio.play('burn');
+            toast('💡 Lampu PLN nyala sendiri, pembeli sempat gelisah!', 'warn');
+          }
+          chaosEvent = null;
+          renderChaos();
+        } else {
+          const ct = document.getElementById('chaos-timer');
+          if (ct) ct.textContent = Math.ceil(chaosEvent.timer) + 's';
+        }
+      } else {
+        chaosCooldown -= dt;
+        if (chaosCooldown <= 0 && elapsed < NIGHT_SEC - 14) {
+          chaosCooldown = 26 + Math.random() * 10;
+          triggerChaosEvent();
+        }
       }
 
-      const spd = 1 + (state.upgrades.bamboo_blower || 0) * 0.28;
+      // Grill progression (faster in Fever Mode!)
+      const feverSpd = feverLeft > 0 ? 1.38 : 1;
+      const spd = (1 + (state.upgrades.bamboo_blower || 0) * 0.28) * feverSpd;
       const slow = state.upgrades.grill_cast_iron >= 2 ? 0.72 : 1;
       const z = zone();
       let grillDirty = false;
       grill.forEach((s, i) => {
         if (!s || s.burnt) return;
         const prev = s.stage;
-        const base = 100 / (MENU[s.itemId].cookTime || 5.5);
+        const base = 100 / (MENU[s.itemId].cookTime || 5.4);
         s.progress = Math.min(100, s.progress + (s.progress > 86 ? base * 0.65 * slow : base * spd) * dt);
-        if (s.progress >= 100) { s.burnt = true; s.stage = 'burnt'; audio.play('burn'); toast(`⚠️ ${MENU[s.itemId].name} gosong!`, 'warn'); }
+        if (s.progress >= 100) {
+          s.burnt = true; s.stage = 'burnt'; combo = 0;
+          audio.play('burn'); toast(`⚠️ ${MENU[s.itemId].name} gosong! Combo reset.`, 'warn');
+        }
         else if (s.progress >= z.min && s.progress <= z.max) s.stage = 'perf';
         else if (s.progress > z.max) s.stage = 'warn';
         else s.stage = 'cook';
@@ -612,31 +760,44 @@
       });
       if (grillDirty) renderGrill();
 
-      const patM = (1 + (state.upgrades.rain_canopy || 0) * 0.22) * weather.pat;
+      // Customer patience (blackout drains faster!)
+      const tier = currentTier();
+      const patM = (1 + (state.upgrades.rain_canopy || 0) * 0.22 + tier.patBonus) * weather.pat;
+      const blackoutMult = chaosEvent?.type === 'blackout' ? 1.85 : 1;
       let seatsDirty = false;
       for (let i = 0; i < 3; i++) {
         const g = seats[i]; if (!g) continue;
-        g.patience -= (100 / g.maxPat / patM) * dt;
+        g.patience -= ((100 / g.maxPat / patM) * blackoutMult) * dt;
         if (g.patience <= 0) {
-          seats[i] = null; stats.missed++; state.rep = Math.max(0, state.rep - 2); seatsDirty = true;
-          audio.play('burn'); toast(`😔 ${g.char.name} menunggu terlalu lama.`, 'warn');
+          seats[i] = null; stats.missed++; combo = 0;
+          state.rep = Math.max(0, state.rep - (g.char.isBoss ? 8 : 2));
+          seatsDirty = true;
+          audio.play('burn');
+          toast(g.char.isBoss ? '😡 Chef Hendra kecewa & pergi! Reputasi -8' : `😔 ${g.char.name} menunggu terlalu lama.`, 'warn');
         } else {
           const b = document.getElementById('pb-' + i);
           if (b) { b.style.width = Math.max(0, g.patience) + '%'; b.style.background = g.patience > 55 ? '#499b6a' : g.patience > 28 ? '#e69f28' : '#d94f4f'; }
         }
       }
 
+      // Spawn guests (including Boss Critic around 38s!)
       spawnT -= dt;
       if (spawnT <= 0) {
         const emp = seats.findIndex((x) => !x);
-        if (emp !== -1) { spawnGuest(emp); autoWarmer(); seatsDirty = true; }
-        spawnT = (Math.max(4.0, 6.8 - state.day * 0.35) / weather.sp) * (activeEv?.id === 'rush' ? 0.72 : 1);
+        if (emp !== -1) {
+          const shouldBoss = !bossSpawned && elapsed > 32 && (state.day >= 2 || stats.served >= 3);
+          if (shouldBoss) { bossSpawned = true; spawnGuest(emp, true); }
+          else spawnGuest(emp, false);
+          autoWarmer(); seatsDirty = true;
+        }
+        spawnT = Math.max(3.6, 6.4 - state.day * 0.3) / weather.sp;
       }
 
+      // Assistant Mas Tono
       if (state.upgrades.assistant_tono > 0) {
         assistT -= dt;
         if (assistT <= 0) {
-          assistT = 4.2;
+          assistT = 4.0;
           for (let i = 0; i < 3; i++) {
             const g = seats[i]; if (!g) continue;
             const o = g.orders.find((x) => !x.done && MENU[x.itemId].station === 'etalase');
@@ -648,58 +809,182 @@
         }
       }
 
-      if (!stDone && stats.served >= 2) {
+      // Night Story trigger
+      if (!stDone && stats.served >= 2 && !chaosEvent) {
         const next = STORIES.find((s) => s.minDay <= state.day && !state.stories.includes(s.id));
         if (next) { stDone = true; paused = true; audio.play('perfect'); openStory(next); }
       }
 
       document.getElementById('hud-clock').textContent = clockStr();
       document.getElementById('night-progress').style.width = Math.min(100, (elapsed / NIGHT_SEC) * 100) + '%';
+      renderFeverBadge();
       if (seatsDirty) { renderSeats(); renderHud(); }
     }
 
-    function spawnGuest(idx) {
-      const list = Object.values(CHARS), active = seats.filter(Boolean).map((s) => s.char.id);
-      const pool = list.filter((c) => !active.includes(c.id));
-      const char = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
+    function spawnGuest(idx, isBoss = false) {
       const ms = Object.values(MENU).filter(unlocked);
       const gs = ms.filter((m) => m.station === 'grill'), ds = ms.filter((m) => m.station === 'brew'), es = ms.filter((m) => m.station === 'etalase');
       const pick = () => { const r = Math.random(); if (r < weather.drinkBias) return ds[Math.floor(Math.random() * ds.length)]; if (r < weather.drinkBias + weather.grillBias) return gs[Math.floor(Math.random() * gs.length)]; return es[Math.floor(Math.random() * es.length)]; };
-      const cnt = state.day >= 2 && Math.random() < 0.6 ? 2 : 1;
+
+      if (isBoss) {
+        const orders = [
+          { itemId: gs[Math.floor(Math.random() * gs.length)].id, done: false, q: 'normal' },
+          { itemId: ds[Math.floor(Math.random() * ds.length)].id, done: false, q: 'normal' },
+        ];
+        seats[idx] = { char: CRITIC_BOSS, orders, patience: 100, maxPat: 36 };
+        audio.play('alert');
+        toast('👨‍⚖️ BOS KRITIKUS Chef Hendra datang! Layani cepat = +💎 8 Bara Emas!', 'fever');
+        return;
+      }
+
+      const list = Object.values(CHARS), active = seats.filter(Boolean).map((s) => s.char.id);
+      const pool = list.filter((c) => !active.includes(c.id));
+      const char = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
+      const cnt = state.day >= 2 && Math.random() < 0.58 ? 2 : 1;
       seats[idx] = { char, orders: Array.from({ length: cnt }, () => ({ itemId: pick().id, done: false, q: 'normal' })), patience: 100, maxPat: 38 + Math.min(10, (state.hearts[char.id] || 0) * 2) };
       audio.play('bell');
     }
+
     function findUrgent(id) {
       let best = null;
-      seats.forEach((g, idx) => { if (!g) return; const o = g.orders.find((x) => !x.done && x.itemId === id); if (o && (!best || g.patience < best.pat)) best = { idx, o, pat: g.patience }; });
+      seats.forEach((g, idx) => {
+        if (!g) return;
+        const o = g.orders.find((x) => !x.done && x.itemId === id);
+        if (o && (!best || (g.char.isBoss && !best.boss) || g.patience < best.pat)) {
+          best = { idx, o, pat: g.patience, boss: Boolean(g.char.isBoss) };
+        }
+      });
       return best;
     }
+
     function deliver(si, order, q, silent = false) {
       const g = seats[si]; if (!g) return;
-      order.done = true; order.q = q; g.patience = Math.min(100, g.patience + 18);
+      order.done = true; order.q = q; g.patience = Math.min(100, g.patience + 20);
       if (!g.orders.every((x) => x.done)) return;
+
+      combo += 1;
+      stats.maxCombo = Math.max(stats.maxCombo, combo);
+      updateMission('combo', combo, true);
+
+      if (combo >= 4 && feverLeft <= 0) {
+        feverLeft = 12;
+        document.body.classList.add('fever-on');
+        audio.play('fever');
+        toast('🔥 DEMAM MALAM (FEVER 2X UANG & BAKAR CEPAT 12 DETIK)!', 'fever');
+      }
+
+      const tier = currentTier();
+      const feverMult = feverLeft > 0 ? 2 : 1;
       let base = 0, perf = 0, dm = 1 + (state.upgrades.copper_kettle || 0) * 0.2;
       g.orders.forEach((o) => {
-        const m = MENU[o.itemId]; let p = m.station === 'brew' ? Math.round(m.price * dm) : m.price;
-        if (o.q === 'under') p = Math.round(p * 0.8); else if (o.q === 'perfect') perf += Math.round(p * 0.35);
+        const m = MENU[o.itemId];
+        let p = Math.round(m.price * tier.priceMult * (m.station === 'brew' ? dm : 1));
+        if (o.q === 'under') p = Math.round(p * 0.8);
+        else if (o.q === 'perfect') perf += Math.round(p * 0.35);
         base += p;
       });
+
       const th = THEMES.find((t) => t.id === state.theme);
-      const tip = Math.round(base * ((state.vip ? 0.2 : 0) + (state.upgrades.assistant_tono ? 0.15 : 0) + (th?.tip || 0) + (activeEv?.tip || 0) + (g.patience >= 65 ? 0.15 : 0.05)));
-      const tot = base + perf + tip;
-      state.cash += tot; state.rep += 2; state.hearts[g.char.id] = Math.min(10, (state.hearts[g.char.id] || 0) + 0.25);
-      stats.served++; stats.gross += base; stats.perf += perf; stats.tip += tip; seats[si] = null;
-      audio.play('coin'); if (!silent) toast(`💰 ${g.char.name} puas! +${rp(tot)}`, 'good');
+      const comboBonus = Math.min(0.4, (combo - 1) * 0.1);
+      const tip = Math.round(base * ((state.vip ? 0.2 : 0) + (state.upgrades.assistant_tono ? 0.15 : 0) + (th?.tip || 0) + (buskerBuffLeft > 0 ? 0.15 : 0) + comboBonus + (g.patience >= 65 ? 0.15 : 0.05)));
+      let tot = (base + perf + tip) * feverMult;
+
+      if (g.char.isBoss) {
+        tot += 45000;
+        state.gems += 8;
+        state.rep += 15;
+        audio.play('fever');
+        toast(`🏆 Chef Hendra TERPUKAU! +${rp(tot)} & 💎 +8 Bara Emas!`, 'fever');
+      } else {
+        state.rep += 2;
+        state.hearts[g.char.id] = Math.min(10, (state.hearts[g.char.id] || 0) + 0.25);
+        audio.play('coin');
+        if (!silent) toast(`💰 ${g.char.name} puas! +${rp(tot)}${combo >= 2 ? ` (Combo x${combo}!)` : ''}`, 'good');
+      }
+
+      state.cash += tot;
+      stats.served++; stats.gross += base * feverMult; stats.perf += perf * feverMult; stats.tip += tip * feverMult;
+      seats[si] = null;
+      updateMission('served', 1);
       saveState();
     }
+
     function autoWarmer() { for (let i = warmer.length - 1; i >= 0; i--) { const m = findUrgent(warmer[i].id); if (m) { const e = warmer.splice(i, 1)[0]; deliver(m.idx, m.o, e.q); } } }
     function matchDrink() { if (!cup.length) return null; const k = [...cup].sort().join(','); return Object.values(MENU).find((m) => m.station === 'brew' && unlocked(m) && [...m.recipe].sort().join(',') === k) || null; }
 
     /* ========================================================================
        4. RENDERERS
        ======================================================================== */
-    function applyTheme() { document.body.className = (THEMES.find((t) => t.id === state.theme) || THEMES[0]).cls; }
+    function applyTheme() {
+      const f = document.body.classList.contains('fever-on');
+      document.body.className = (THEMES.find((t) => t.id === state.theme) || THEMES[0]).cls + (f ? ' fever-on' : '');
+    }
+
+    function renderFeverBadge() {
+      const cEl = document.getElementById('hud-combo');
+      const evEl = document.getElementById('stage-event');
+      if (feverLeft > 0) {
+        cEl.className = 'chip fever';
+        cEl.textContent = `🔥 FEVER 2X (${Math.ceil(feverLeft)}s)`;
+        cEl.classList.remove('hidden');
+        evEl.textContent = `🔥 DEMAM MALAM 2X (${Math.ceil(feverLeft)}s)`;
+        evEl.classList.remove('hidden');
+      } else if (combo >= 2) {
+        cEl.className = 'chip combo';
+        cEl.textContent = `🔥 COMBO x${combo}`;
+        cEl.classList.remove('hidden');
+        if (buskerBuffLeft > 0) { evEl.textContent = '🎸 Musik Pengamen (+15% Tip)'; evEl.classList.remove('hidden'); }
+        else evEl.classList.add('hidden');
+      } else {
+        cEl.classList.add('hidden');
+        if (buskerBuffLeft > 0) { evEl.textContent = '🎸 Musik Pengamen (+15% Tip)'; evEl.classList.remove('hidden'); }
+        else evEl.classList.add('hidden');
+      }
+    }
+
+    function renderMission() {
+      const bar = document.getElementById('mission-bar');
+      const txt = document.getElementById('mission-text');
+      const rew = document.getElementById('mission-reward');
+      if (!mission) return;
+      bar.classList.toggle('done', mission.completed);
+      txt.textContent = mission.completed ? `✅ Misi Selesai: ${mission.label(mission)}` : `🎯 Misi Malam Ini: ${mission.label(mission)}`;
+      rew.textContent = mission.completed ? 'Terklaim! 💎' : `Hadiah: 💎 +${mission.rewardGems}`;
+    }
+
+    function renderChaos() {
+      const slot = document.getElementById('chaos-slot');
+      const stage = document.getElementById('stage-box');
+      stage.classList.toggle('is-blackout', chaosEvent?.type === 'blackout');
+      if (!chaosEvent) { slot.innerHTML = ''; return; }
+
+      if (chaosEvent.type === 'cat') {
+        slot.innerHTML = `
+          <div class="chaos-banner">
+            <div><div class="chaos-title">🐱 KUCING OREN NYOLONG SATE! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Cepat kasih ikan biar nggak nyolong &amp; dapat tip +Rp 15.000!</div></div>
+            <div class="chaos-btns"><button type="button" data-chaos="feed" class="cbtn">🐟 Kasih Ikan!</button></div>
+          </div>`;
+      } else if (chaosEvent.type === 'blackout') {
+        slot.innerHTML = `
+          <div class="chaos-banner blackout">
+            <div><div class="chaos-title">⚡ MATI LAMPU MENDADAK! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Kesabaran pembeli turun cepat! Tarik genset <strong>${chaosEvent.tapsLeft}x lagi</strong>!</div></div>
+            <div class="chaos-btns"><button type="button" data-chaos="gen" class="cbtn">🔌 Tarik Genset (${chaosEvent.tapsLeft})</button></div>
+          </div>`;
+      } else {
+        slot.innerHTML = `
+          <div class="chaos-banner busker">
+            <div><div class="chaos-title">🎸 Pengamen Jalanan Mampir (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Kasih Rp 5.000 → semua pembeli +30% sabar &amp; +15% tip!</div></div>
+            <div class="chaos-btns">
+              <button type="button" data-chaos="skip" class="cbtn sec">Lewati</button>
+              <button type="button" data-chaos="pay" class="cbtn" ${state.cash < 5000 ? 'disabled' : ''}>💵 Kasih Rp 5.000</button>
+            </div>
+          </div>`;
+      }
+    }
+
     function renderHud() {
+      const t = currentTier();
+      document.getElementById('hud-tier').textContent = t.short;
       document.getElementById('hud-day').textContent = `Malam ke-${state.day}`;
       document.getElementById('hud-clock').textContent = clockStr();
       document.getElementById('hud-weather').textContent = `${weather.icon} ${weather.name}`;
@@ -713,15 +998,23 @@
       document.getElementById('btn-end-early').classList.toggle('hidden', phase !== 'live');
       document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
       document.getElementById('stage-box').classList.toggle('is-raining', weather.id === 'gerimis' && phase === 'live');
-      if (!activeEv) document.getElementById('stage-event').classList.add('hidden');
+      renderFeverBadge();
+      renderMission();
     }
+
     function renderSeats() {
       document.getElementById('seats-grid').innerHTML = seats.map((g, i) => {
         if (!g) return `<div class="seat-empty">Bangku ${i + 1}</div>`;
         const c = g.patience > 55 ? '#499b6a' : g.patience > 28 ? '#e69f28' : '#d94f4f';
-        return `<div class="guest-card"><div class="guest-head"><img class="guest-av" src="${g.char.avatar}" alt="${g.char.name}"/><div style="min-width:0;"><div class="guest-name">${g.char.name}</div><div class="guest-role">${g.char.role}</div></div></div><div class="orders">${g.orders.map((o) => `<div class="ord ${o.done ? 'done' : ''}"><span>${MENU[o.itemId].icon} ${MENU[o.itemId].name}</span>${o.done ? '<span>✓</span>' : ''}</div>`).join('')}</div><div class="pat-track"><div id="pb-${i}" class="pat-fill" style="width:${Math.max(0, g.patience)}%;background:${c};"></div></div></div>`;
+        return `<div class="guest-card ${g.char.isBoss ? 'boss' : ''}">
+          ${g.char.isBoss ? '<div class="boss-badge">👨‍⚖️ BOS KRITIKUS (+💎8)</div>' : ''}
+          <div class="guest-head"><img class="guest-av" src="${g.char.avatar}" alt="${g.char.name}"/><div style="min-width:0;"><div class="guest-name">${g.char.name}</div><div class="guest-role">${g.char.role}</div></div></div>
+          <div class="orders">${g.orders.map((o) => `<div class="ord ${o.done ? 'done' : ''}"><span>${MENU[o.itemId].icon} ${MENU[o.itemId].name}</span>${o.done ? '<span>✓</span>' : ''}</div>`).join('')}</div>
+          <div class="pat-track"><div id="pb-${i}" class="pat-fill" style="width:${Math.max(0, g.patience)}%;background:${c};"></div></div>
+        </div>`;
       }).join('');
     }
+
     function renderGrill() {
       const z = zone();
       document.getElementById('grill-bed').innerHTML = grill.map((s, i) => {
@@ -731,6 +1024,7 @@
         return `<button type="button" data-gs="${i}" class="gslot active ${pf ? 'perf' : ''} ${s.burnt ? 'burnt' : ''}"><div class="gtop"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.icon} ${m.name.replace('Sate ','')}</span><span class="gtag ${tc}">${lbl}</span></div><div class="gmeter"><div class="gzone" style="left:${z.min}%;width:${z.max - z.min}%;"></div><div id="gf-${i}" class="gfill" style="width:${s.progress}%;"></div></div></button>`;
       }).join('');
     }
+
     function renderStations() {
       document.getElementById('warmer-count').textContent = `${warmer.length}/3`;
       document.getElementById('warmer-list').innerHTML = !warmer.length ? '<span>Kosong</span>' : warmer.map((w, i) => `<button type="button" data-w="${i}" class="wchip">${MENU[w.id].icon} ${MENU[w.id].name}</button>`).join('');
@@ -751,10 +1045,10 @@
       const md = matchDrink(), sb = document.getElementById('btn-serve-brew');
       sb.disabled = !md; sb.textContent = md ? `${md.icon} Seduh & Sajikan ${md.name}` : '☕ Pilih Bahan Sesuai Resep';
     }
-    function renderAll() { renderHud(); renderSeats(); renderGrill(); renderStations(); }
+    function renderAll() { renderHud(); renderChaos(); renderSeats(); renderGrill(); renderStations(); }
 
     /* ========================================================================
-       5. MODALS (Prep, Story, Recap, Rewarded Ad, Upgrades, Shop & DONATION)
+       5. MODALS (Prep, Business Tiers, Story, Recap, Rewarded Ad, Upgrades, Shop)
        ======================================================================== */
     const mroot = document.getElementById('modal-root');
     function closeM(res = true) { mroot.innerHTML = ''; if (res && phase === 'live') paused = false; }
@@ -765,16 +1059,51 @@
         <div class="mhead"><div><h2>🌇 Persiapan Sore — Malam ke-${state.day}</h2><div class="psub">${weather.icon} <strong>${weather.name}:</strong> ${weather.tip}</div></div><span class="chip cash mono">${rp(state.cash)}</span></div>
         <div class="grid3" style="margin-bottom:10px;">${av.map((s) => `<div class="scard"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>${s.icon} ${s.name}</span><span class="mono" style="color:var(--amber-soft);">${state.stock[s.key] || 0}</span></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="font-size:11px;color:var(--amber-soft);">${rp(s.price)}</span><button type="button" data-bs="${s.key}" ${state.cash < s.price ? 'disabled' : ''} class="btn-sec" style="padding:3px 7px;">+${s.qty}</button></div></div>`).join('')}</div>
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <button id="p-tier" type="button" class="btn-green">🏪 Naik Kelas</button>
           <button id="p-up" type="button" class="btn-sec">🛠️ Upgrade</button>
-          <button id="p-go" type="button" class="btn-primary" style="flex:1;max-width:300px;">🔥 Nyalakan Bara &amp; Buka (18:00)</button>
+          <button id="p-go" type="button" class="btn-primary" style="flex:1;max-width:280px;">🔥 Nyalakan Bara &amp; Buka (18:00)</button>
         </div>
       </div></div>`;
       mroot.querySelectorAll('[data-bs]').forEach((b) => b.onclick = () => {
         audio.startBgm(); const s = MARKET.find((x) => x.key === b.dataset.bs); if (!s || state.cash < s.price) return;
         state.cash -= s.price; state.stock[s.key] = (state.stock[s.key] || 0) + s.qty; audio.play('coin'); saveState(); renderHud(); openPrep();
       });
+      mroot.querySelector('#p-tier').onclick = () => openTierModal(true);
       mroot.querySelector('#p-up').onclick = () => openUpgrades(true);
       mroot.querySelector('#p-go').onclick = () => { closeM(false); startNight(); };
+    }
+
+    function openTierModal(toPrep = false) {
+      if (phase === 'live') paused = true;
+      const cur = state.tier || 1;
+      mroot.innerHTML = `<div class="backdrop"><div class="mcard">
+        <div class="mhead"><div><h2>🏪 Naik Kelas Usaha &amp; Ekspansi</h2><div class="psub">Kas: <strong style="color:#9be0b1;">${rp(state.cash)}</strong> • Reputasi: <strong>⭐ ${state.rep}</strong></div></div><button id="tc" type="button" class="xbtn">✕</button></div>
+        <div class="grid2">${BUSINESS_TIERS.map((t) => {
+          const owned = cur >= t.level, isNext = t.level === cur + 1;
+          const canBuy = isNext && state.cash >= t.price && state.rep >= t.minRep;
+          return `<div class="scard ${owned ? 'green' : isNext ? 'hi' : ''}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${t.name}</strong><span class="tier-tag">Lv.${t.level}</span></div>
+              <div class="psub" style="margin-top:4px;">${t.perk}</div>
+              ${t.level > 1 ? `<div class="psub" style="margin-top:3px;color:var(--amber-soft);">Syarat: ${rp(t.price)} &amp; ⭐ ${t.minRep} Reputasi</div>` : ''}
+            </div>
+            <button type="button" data-tier-up="${t.level}" ${!canBuy ? 'disabled' : ''} class="${owned ? 'btn-green' : 'btn-primary'}" style="padding:5px 8px;">
+              ${owned ? '✓ Sudah Dicapai' : isNext ? (canBuy ? '🚀 Naik Kelas Sekarang!' : 'Belum Memenuhi Syarat') : 'Buka Level Sebelumnya'}
+            </button>
+          </div>`;
+        }).join('')}</div>
+      </div></div>`;
+      mroot.querySelector('#tc').onclick = () => toPrep ? openPrep() : closeM(true);
+      mroot.querySelectorAll('[data-tier-up]').forEach((b) => b.onclick = () => {
+        const lvl = Number(b.dataset.tierUp);
+        const t = BUSINESS_TIERS.find((x) => x.level === lvl);
+        if (!t || state.tier !== lvl - 1 || state.cash < t.price || state.rep < t.minRep) return;
+        state.cash -= t.price; state.tier = lvl;
+        if (t.unlockMenu === 'sate_kulit') state.stock.sate_kulit = (state.stock.sate_kulit || 0) + 6;
+        saveState(); audio.play('fever');
+        toast(`🎉 SELAMAT! Usahamu naik kelas menjadi ${t.name}!`, 'fever');
+        renderAll(); openTierModal(toPrep);
+      });
     }
 
     function openStory(st) {
@@ -822,14 +1151,14 @@
     }
 
     function openRecap() {
-      const tot = stats.gross + stats.perf + stats.tip + stats.story;
+      const tot = stats.gross + stats.perf + stats.tip + stats.story + stats.bonus;
       mroot.innerHTML = `<div class="backdrop"><div class="mcard paper" style="max-width:440px;">
         <div class="mhead"><h2>🧾 Rekap Malam ke-${state.day} (01:00)</h2></div>
         <div style="font-size:12.5px;border-top:1px dashed #8a5b35;border-bottom:1px dashed #8a5b35;padding:8px 0;margin-bottom:10px;display:flex;flex-direction:column;gap:4px;">
-          <div style="display:flex;justify-content:space-between;"><span>Terlayani</span><strong class="mono">${stats.served} orang</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span>Penjualan Menu</span><strong class="mono">${rp(stats.gross)}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Terlayani / Max Combo</span><strong class="mono">${stats.served} org • x${stats.maxCombo}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Penjualan Menu (incl. Fever)</span><strong class="mono">${rp(stats.gross)}</strong></div>
           <div style="display:flex;justify-content:space-between;"><span>Bonus Bakar Sempurna</span><strong class="mono">+${rp(stats.perf)}</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span>Tip &amp; Cerita</span><strong class="mono">+${rp(stats.tip + stats.story)}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Tip, Event &amp; Cerita</span><strong class="mono">+${rp(stats.tip + stats.story + stats.bonus)}</strong></div>
           <div style="display:flex;justify-content:space-between;padding-top:4px;font-size:14px;color:#1e5c36;font-weight:800;"><span>Total Pemasukan</span><span class="mono">${rp(tot)}</span></div>
         </div>
         ${!stats.doubled && tot > 0 ? `<div style="padding:8px 10px;border-radius:10px;background:#f1dfb9;border:1px solid #c79a58;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;"><span><strong>${state.vip ? '👑 Bonus VIP 2x' : '📺 Iklan 2x Omzet'}</strong> (+${rp(tot)})</span><button id="r2x" type="button" class="btn-green">${state.vip ? 'Klaim' : 'Iklan 5s'}</button></div>` : ''}
@@ -837,7 +1166,7 @@
       </div></div>`;
       mroot.querySelector('#r2x')?.addEventListener('click', () => openRewardAd('Gandakan Omzet!', `Tambah +${rp(tot)} ke kas.`, () => { stats.doubled = true; state.cash += tot; saveState(); audio.play('perfect'); toast(`🎉 +${rp(tot)} cair!`, 'good'); renderHud(); openRecap(); }));
       mroot.querySelector('#rup').onclick = () => openUpgrades(false, true);
-      mroot.querySelector('#rnxt').onclick = () => { state.day++; weather = WEATHERS[(state.day - 1) % WEATHERS.length]; phase = 'prep'; initGrill(); saveState(); renderAll(); openPrep(); };
+      mroot.querySelector('#rnxt').onclick = () => { state.day++; weather = WEATHERS[(state.day - 1) % WEATHERS.length]; phase = 'prep'; mission = createMissionForDay(state.day); initGrill(); saveState(); renderAll(); openPrep(); };
     }
 
     function openUpgrades(toP = false, toR = false) {
@@ -870,7 +1199,7 @@
       if (tab === 'iap') {
         body = `<div class="grid2">${SHOP_PRODUCTS.map((p) => { const own = p.oneTime && state.oneTime.includes(p.id); return `<div class="scard ${p.hi ? 'hi' : ''}"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="vip-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-buy="${p.id}" ${own ? 'disabled' : ''} class="btn-primary" style="width:auto;padding:4px 10px;">${own ? '✓ Aktif' : 'Beli'}</button></div></div>`; }).join('')}</div>`;
       } else if (tab === 'donate') {
-        body = `<p class="psub" style="margin:0 0 8px;">Suka dengan game ini? Dukung pengembangan cerita warga, menu baru, dan update rutin lewat paket Traktir Developer:</p><div class="grid3">${DONATION_PACKS.map((p) => `<div class="scard pink"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="sup-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-don="${p.id}" class="btn-primary" style="width:auto;padding:4px 10px;">Traktir</button></div></div>`).join('')}</div>`;
+        body = `<p class="psub" style="margin:0 0 8px;">Dukung pengembangan cerita warga, menu baru, dan update rutin lewat paket Traktir Developer:</p><div class="grid3">${DONATION_PACKS.map((p) => `<div class="scard pink"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="sup-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-don="${p.id}" class="btn-primary" style="width:auto;padding:4px 10px;">Traktir</button></div></div>`).join('')}</div>`;
       } else if (tab === 'gems') {
         body = `<div class="grid2">${THEMES.map((t) => { const own = state.themes.includes(t.id), act = state.theme === t.id; return `<div class="scard ${act ? 'hi' : ''}"><div><div style="font-weight:800;">🏮 ${t.name}</div><div class="psub">${t.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="color:var(--amber-soft);">${own ? 'Dimiliki' : `💎 ${t.gemPrice}`}</span><button type="button" data-th="${t.id}" ${!own && state.gems < t.gemPrice ? 'disabled' : ''} class="${act ? 'btn-green' : 'btn-primary'}" style="width:auto;padding:4px 10px;">${act ? '✓ Aktif' : own ? 'Pakai' : 'Beli'}</button></div></div>`; }).join('')}<div class="scard"><div><div style="font-weight:800;">💵 Tukar Modal Cepat</div><div class="psub">15 Bara Emas → Rp 65.000 kas usaha.</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="color:var(--amber-soft);">💎 15</span><button id="g2c" type="button" ${state.gems < 15 ? 'disabled' : ''} class="btn-primary" style="width:auto;padding:4px 10px;">Tukar</button></div></div></div>`;
       } else {
@@ -937,18 +1266,22 @@
     function openSettings() {
       if (phase === 'live') paused = true;
       mroot.innerHTML = `<div class="backdrop"><div class="mcard" style="max-width:340px;display:flex;flex-direction:column;gap:8px;">
-        <div class="mhead" style="margin-bottom:2px;"><h2>⚙️ Pengaturan</h2><button id="xc" type="button" class="xbtn">✕</button></div>
+        <div class="mhead" style="margin-bottom:2px;"><h2>⚙️ Pengaturan (v1.1.0)</h2><button id="xc" type="button" class="xbtn">✕</button></div>
         <button id="xtest" type="button" class="btn-primary">🔊 Tes Musik &amp; Suara</button>
         <button id="xrst" type="button" class="btn-sec" style="color:#ffb3b3;border:1px solid rgba(217,79,79,0.5);">Reset Progres ke Malam ke-1</button>
       </div></div>`;
       mroot.querySelector('#xc').onclick = () => closeM(true);
       mroot.querySelector('#xtest').onclick = () => { state.soundOn = true; audio.setOn(true); saveState(); renderHud(); toast('🔊 Musik & suara aktif!', 'good'); };
-      mroot.querySelector('#xrst').onclick = () => { state = defState(); weather = WEATHERS[0]; phase = 'prep'; if (timer) { clearInterval(timer); timer = null; } initGrill(); applyTheme(); saveState(); renderAll(); openPrep(); };
+      mroot.querySelector('#xrst').onclick = () => { state = defState(); weather = WEATHERS[0]; phase = 'prep'; mission = createMissionForDay(1); if (timer) { clearInterval(timer); timer = null; } initGrill(); applyTheme(); saveState(); renderAll(); openPrep(); };
     }
 
     /* ========================================================================
        6. EVENTS
        ======================================================================== */
+    document.getElementById('chaos-slot').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-chaos]');
+      if (b) handleChaosAction(b.dataset.chaos);
+    });
     document.getElementById('etalase-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-et]'); if (!b || phase !== 'live' || paused) return;
       const m = MENU[b.dataset.et]; if ((state.stock[m.stockKey] || 0) <= 0) return toast(`Stok ${m.name} habis!`, 'warn');
@@ -970,6 +1303,7 @@
       if (s.progress < 42) return toast('Masih mentah! Tunggu zona hijau.');
       const z = zone(), q = s.progress >= z.min && s.progress <= z.max ? 'perfect' : s.progress < z.min ? 'under' : 'normal';
       grill[i] = null;
+      if (q === 'perfect') { stats.perfects++; updateMission('perfect', 1); }
       const u = findUrgent(m.id);
       if (u) { if (q === 'perfect') { audio.play('perfect'); toast(`✨ ${m.name} SEMPURNA! (+35% Tip)`, 'good'); } deliver(u.idx, u.o, q); }
       else if (warmer.length < 3) { warmer.push({ id: m.id, q }); audio.play('click'); toast(`🍽️ ${m.name} masuk Piring Hangat.`); }
@@ -1001,6 +1335,7 @@
       const u = findUrgent(w.id); if (!u) return toast('Belum ada pemesan item ini.');
       warmer.splice(i, 1); deliver(u.idx, u.o, w.q); renderAll();
     });
+    document.getElementById('btn-tier').onclick = () => openTierModal();
     document.getElementById('btn-shop').onclick = () => openShop('iap');
     document.getElementById('btn-donate').onclick = () => openShop('donate');
     document.getElementById('btn-ad-vip').onclick = () => openShop('iap');
@@ -1012,7 +1347,11 @@
     document.getElementById('btn-emergency').onclick = () => {
       if (phase === 'live') paused = true;
       openRewardAd('Restok Darurat (+5 Semua)', 'Tambah +5 stok untuk seluruh menu terbuka.', () => {
-        Object.keys(state.stock).forEach((k) => { if (k !== 'sate_taichan' || state.recipes.includes('recipe_taichan')) state.stock[k] += 5; });
+        Object.keys(state.stock).forEach((k) => {
+          if (k === 'sate_taichan' && !state.recipes.includes('recipe_taichan')) return;
+          if (k === 'sate_kulit' && (state.tier || 1) < 2) return;
+          state.stock[k] += 5;
+        });
         saveState(); audio.play('perfect'); toast('📦 Restok Darurat +5 diterima!', 'good');
         if (phase === 'live') paused = false; renderAll();
       });
