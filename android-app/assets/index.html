@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Angkringan Tengah Malam v1.1</title>
+  <title>Angkringan Tengah Malam 2.5D (v2.0)</title>
   <style>
     :root {
-      --bg: #12151f;
+      --bg: #111521;
       --panel: #1d1b22;
-      --wood1: #32231b;
+      --wood1: #34241c;
       --wood2: #201714;
       --amber: #f5a623;
       --amber-soft: #ffd584;
@@ -35,138 +35,94 @@
     .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
 
     .app {
-      max-width: 1200px; margin: 0 auto; padding: 6px 8px 8px;
-      display: flex; flex-direction: column; gap: 6px; min-height: 100vh;
+      max-width: 1220px; margin: 0 auto; padding: 5px 7px 8px;
+      display: flex; flex-direction: column; gap: 5px; min-height: 100vh;
     }
 
     /* HUD */
     .hud {
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
       background: linear-gradient(180deg, var(--wood1), var(--wood2));
-      border: 1px solid rgba(245,166,35,0.3); border-radius: 12px; padding: 5px 10px;
+      border: 1px solid rgba(245,166,35,0.32); border-radius: 11px; padding: 4px 9px;
     }
-    body.fever-on .hud {
-      border-color: #ffd54f;
-      box-shadow: 0 0 18px rgba(245,166,35,0.45);
-    }
-    .hud-left { display: flex; align-items: center; gap: 7px; }
-    .hud-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--amber-soft); line-height: 1.15; }
+    body.fever-on .hud { border-color: #ffd54f; box-shadow: 0 0 14px rgba(245,166,35,0.45); }
+    .hud-left { display: flex; align-items: center; gap: 6px; }
+    .hud-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--amber-soft); line-height: 1.15; }
     .hud-sub { font-size: 10.5px; color: var(--dim); display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-    .vip-tag { background: #f5b942; color: #241304; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
-    .sup-tag { background: #e86b7a; color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
-    .tier-tag { background: rgba(73,155,106,0.28); border: 1px solid rgba(103,194,138,0.5); color: #b5f5cc; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; }
-    .hud-stats { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .chip { background: #121620; border: 1px solid rgba(255,222,165,0.16); padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+    .vip-tag { background: #f5b942; color: #241304; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; }
+    .sup-tag { background: #e86b7a; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; }
+    .tier-tag { background: rgba(73,155,106,0.28); border: 1px solid rgba(103,194,138,0.5); color: #b5f5cc; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; }
+    .hud-stats { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .chip { background: #121620; border: 1px solid rgba(255,222,165,0.16); padding: 2.5px 7px; border-radius: 7px; font-size: 11px; font-weight: 700; }
     .chip.cash { color: #9be0b1; }
     .chip.gems { color: var(--amber-soft); }
     .chip.combo { background: #3b1e10; border-color: #ff8c42; color: #ffd584; }
     .chip.fever { background: linear-gradient(135deg, #f59e0b, #dc2626); border-color: #fde68a; color: #fff; }
     .hud-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .hbtn { padding: 5px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 700; background: rgba(255,255,255,0.1); color: var(--cream); }
+    .hbtn { padding: 4px 7px; border-radius: 7px; font-size: 10.5px; font-weight: 700; background: rgba(255,255,255,0.1); color: var(--cream); }
     .hbtn.shop { background: linear-gradient(135deg, #d68524, #b5541e); color: #fff; }
     .hbtn.donate { background: linear-gradient(135deg, #c94b63, #9e3148); color: #fff; }
     .hbtn.tier { background: linear-gradient(135deg, #2d8a5b, #1d6340); color: #fff; }
     .hbtn.restock { background: #2d7a4d; color: #fff; }
     .hbtn.snd { background: rgba(245,166,35,0.22); border: 1px solid rgba(245,166,35,0.4); color: var(--amber-soft); }
 
-    /* MISSION STRIP */
     .mission-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      background: #1a2030; border: 1px solid rgba(245,166,35,0.24); border-radius: 10px; padding: 4px 10px; font-size: 11px;
+      background: #1a2030; border: 1px solid rgba(245,166,35,0.24); border-radius: 9px; padding: 3.5px 9px; font-size: 10.5px;
     }
     .mission-bar.done { background: #173324; border-color: #5cd68d; color: #c7f7d8; }
 
     /* 2-COLUMN LANDSCAPE ARENA */
-    .arena { display: grid; grid-template-columns: 1.18fr 1fr; gap: 8px; flex: 1; align-items: stretch; }
+    .arena { display: grid; grid-template-columns: 1.25fr 1fr; gap: 7px; flex: 1; align-items: stretch; }
     @media (orientation: portrait) and (max-width: 600px) { .arena { grid-template-columns: 1fr; } }
-    .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 
-    /* STAGE */
-    .stage {
-      position: relative; border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(245,166,35,0.3); background: #171c28;
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 215px; flex: 1;
+    /* 2.5D INTERACTIVE DIORAMA STAGE */
+    .stage-wrap {
+      position: relative; border-radius: 13px; overflow: hidden;
+      border: 1.5px solid rgba(245,166,35,0.34); background: #121725;
+      min-height: 235px; flex: 1;
     }
-    body.fever-on .stage { border: 2px solid #fbbf24; }
-    .stage-img {
-      position: absolute; inset: 0;
-      background: url('assets/stage-bg.jpg') center 42% / cover no-repeat;
-      filter: brightness(0.78); transition: filter 0.35s ease;
+    body.fever-on .stage-wrap { border: 2px solid #fbbf24; }
+    #stage-canvas {
+      display: block; width: 100%; height: 100%; min-height: 235px;
+      touch-action: manipulation;
     }
-    body.theme-malioboro .stage-img { filter: brightness(0.84) sepia(0.2) saturate(1.25); }
-    body.theme-lentera .stage-img { filter: brightness(0.78) hue-rotate(-14deg) saturate(1.15); }
-    .stage.is-blackout .stage-img { filter: brightness(0.14) saturate(0.3); }
-    .stage-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(14,17,25,0.45) 0%, rgba(14,17,25,0.12) 38%, rgba(14,12,11,0.8) 100%);
-      pointer-events: none;
+    .stage-overlay-top {
+      position: absolute; top: 6px; left: 8px; right: 8px; z-index: 3;
+      display: flex; align-items: center; gap: 8px; pointer-events: none;
     }
-    .rain-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
-    .stage.is-raining .rain-svg { opacity: 0.78; }
-
-    .stage-top { position: relative; z-index: 3; padding: 7px 10px 0; display: flex; align-items: center; gap: 8px; }
-    .prog-track { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.18); overflow: hidden; }
+    .prog-track { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.2); overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), #ff7645); transition: width 240ms linear; }
-    .ev-pill { background: var(--ember); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .ev-pill { background: var(--ember); color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
 
-    /* CHAOS / FUN INTERACTIVE EVENT OVERLAY INSIDE STAGE */
+    /* CHAOS ACTION BAR OVERLAY */
+    .chaos-wrap { position: absolute; top: 20px; left: 8px; right: 8px; z-index: 4; }
     .chaos-banner {
-      position: relative; z-index: 4; margin: 6px 10px 0;
-      padding: 8px 10px; border-radius: 12px;
-      background: rgba(34, 18, 12, 0.94); border: 2px solid #f59e0b;
+      padding: 6px 9px; border-radius: 10px;
+      background: rgba(34, 18, 12, 0.92); border: 2px solid #f59e0b;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
     }
-    .chaos-banner.blackout { background: rgba(10, 12, 20, 0.96); border-color: #fde047; }
-    .chaos-banner.busker { background: rgba(22, 34, 28, 0.95); border-color: #6ee7b7; }
-    .chaos-title { font-size: 12px; font-weight: 800; color: #fde68a; }
-    .chaos-desc { font-size: 10.5px; color: #e5d8c5; }
-    .chaos-btns { display: flex; gap: 6px; flex-shrink: 0; }
-    .cbtn { padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; }
+    .chaos-banner.blackout { background: rgba(10, 12, 20, 0.95); border-color: #fde047; }
+    .chaos-banner.busker { background: rgba(22, 34, 28, 0.94); border-color: #6ee7b7; }
+    .chaos-title { font-size: 11px; font-weight: 800; color: #fde68a; }
+    .chaos-desc { font-size: 10px; color: #e5d8c5; }
+    .cbtn { padding: 5px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800; background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; }
     .cbtn.sec { background: rgba(255,255,255,0.16); color: #faf2e1; }
 
-    .seats { position: relative; z-index: 2; padding: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; align-items: end; }
-    .seat-empty {
-      background: rgba(17,21,31,0.68); border: 1px dashed rgba(255,224,175,0.22);
-      border-radius: 10px; padding: 18px 6px; text-align: center; font-size: 11px; color: rgba(246,239,226,0.62);
-    }
-    .guest-card {
-      background: rgba(250,242,225,0.97); color: var(--ink);
-      border: 2px solid #8a5b35; border-radius: 12px; padding: 7px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
-    }
-    .guest-card.boss {
-      background: linear-gradient(180deg, #fff5d6, #f7df9c);
-      border: 2.5px solid #d97706;
-      box-shadow: 0 0 18px rgba(245,158,11,0.55);
-    }
-    .boss-badge {
-      display: inline-block; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 5px;
-      background: #b45309; color: #fffbeb; margin-bottom: 3px; letter-spacing: 0.03em;
-    }
-    .guest-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
-    .guest-av { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1.5px solid #7b4e2d; flex-shrink: 0; background: #261e20; }
-    .guest-name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .guest-role { font-size: 9.5px; color: #6e5847; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .orders { display: flex; flex-direction: column; gap: 3px; margin-bottom: 5px; }
-    .ord { display: flex; justify-content: space-between; align-items: center; padding: 2.5px 5px; border-radius: 6px; background: #efe1c6; font-size: 10.5px; font-weight: 700; }
-    .ord.done { background: #d4f0dc; color: #1c5935; text-decoration: line-through; }
-    .pat-track { height: 5px; border-radius: 99px; background: rgba(0,0,0,0.16); overflow: hidden; }
-    .pat-fill { height: 100%; border-radius: 99px; transition: width 240ms linear; }
-
     /* PANELS */
-    .panel { background: var(--panel); border: 1px solid rgba(245,166,35,0.22); border-radius: 13px; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; }
+    .panel { background: var(--panel); border: 1px solid rgba(245,166,35,0.22); border-radius: 12px; padding: 7px 8px; display: flex; flex-direction: column; gap: 5px; }
     .phead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .phead h2 { margin: 0; font-size: 12px; font-weight: 800; color: var(--amber-soft); }
-    .psub { font-size: 10.5px; color: var(--dim); }
+    .phead h2 { margin: 0; font-size: 11.5px; font-weight: 800; color: var(--amber-soft); }
+    .psub { font-size: 10px; color: var(--dim); }
 
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 
     .tile-btn {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
-      padding: 6px 8px; border-radius: 9px; background: #34241b; border: 1px solid rgba(255,214,150,0.2);
+      padding: 6px 8px; border-radius: 8px; background: #34241b; border: 1px solid rgba(255,214,150,0.2);
       font-size: 11px; font-weight: 700; color: var(--cream); text-align: left;
     }
     .pick-btn {
@@ -174,18 +130,18 @@
       padding: 5px 7px; border-radius: 8px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,214,150,0.16);
       font-size: 10.5px; font-weight: 700; color: var(--cream);
     }
-    .grill-bed { background: #271510; border: 1px solid rgba(232,93,52,0.42); border-radius: 10px; padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .grill-bed { background: #271510; border: 1px solid rgba(232,93,52,0.42); border-radius: 9px; padding: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     body.fever-on .grill-bed { background: #3b1c0e; border-color: #fbbf24; }
     .gslot {
-      min-height: 48px; border-radius: 8px; padding: 5px 6px; text-align: left;
+      min-height: 46px; border-radius: 8px; padding: 4px 6px; text-align: left;
       background: rgba(0,0,0,0.45); border: 1px dashed rgba(255,190,130,0.22);
-      display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5px; color: var(--dim);
+      display: flex; flex-direction: column; justify-content: space-between; font-size: 10px; color: var(--dim);
     }
     .gslot.active { background: #2d1810; border: 2px solid rgba(245,166,35,0.45); color: var(--cream); }
     .gslot.perf { border-color: #5cd68d; }
     .gslot.burnt { border-color: var(--red); }
     .gtop { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: 700; }
-    .gtag { font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 4px; }
+    .gtag { font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; }
     .gtag.cook { background: rgba(245,166,35,0.22); color: var(--amber-soft); }
     .gtag.perf { background: var(--green); color: #fff; }
     .gtag.burnt { background: var(--red); color: #fff; }
@@ -193,33 +149,26 @@
     .gzone { position: absolute; top: 0; bottom: 0; background: rgba(92,214,141,0.45); border-left: 1px solid rgba(255,255,255,0.5); border-right: 1px solid rgba(255,255,255,0.5); }
     .gfill { position: relative; z-index: 2; height: 100%; background: linear-gradient(90deg, #f5a623, #ff6c37); border-radius: 99px; transition: width 240ms linear; }
 
-    .btn-primary { width: 100%; padding: 7px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 800; background: linear-gradient(135deg, #f09d2c, #d45b25); color: #fff; }
-    .btn-fan { width: 100%; padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; background: linear-gradient(135deg, #c74f28, #9c3416); color: #fff6eb; border: 1px solid rgba(255,200,150,0.25); }
-    .btn-sec { padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.12); color: var(--cream); }
-    .btn-green { padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; background: #2d7a4d; color: #fff; }
+    .btn-primary { width: 100%; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; background: linear-gradient(135deg, #f09d2c, #d45b25); color: #fff; }
+    .btn-fan { width: 100%; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; background: linear-gradient(135deg, #c74f28, #9c3416); color: #fff6eb; border: 1px solid rgba(255,200,150,0.25); }
+    .btn-sec { padding: 5px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 700; background: rgba(255,255,255,0.12); color: var(--cream); }
+    .btn-green { padding: 5px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800; background: #2d7a4d; color: #fff; }
 
-    .rcp { padding: 4px 6px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-size: 10px; display: flex; justify-content: space-between; gap: 4px; }
-    .cup-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; background: #121620; border: 1px solid rgba(245,166,35,0.28); font-size: 11px; color: var(--amber-soft); font-weight: 700; }
-    .ing-btn { padding: 6px 4px; border-radius: 8px; background: #2f2522; border: 1px solid rgba(255,220,170,0.16); font-size: 10.5px; font-weight: 700; color: var(--cream); }
-    .warmer-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; color: var(--dim); min-height: 20px; align-items: center; }
-    .wchip { padding: 2px 7px; border-radius: 6px; background: rgba(245,166,35,0.2); border: 1px solid rgba(245,166,35,0.4); color: var(--amber-soft); font-weight: 700; font-size: 10.5px; }
+    .rcp { padding: 3.5px 6px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-size: 9.5px; display: flex; justify-content: space-between; gap: 4px; }
+    .cup-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; background: #121620; border: 1px solid rgba(245,166,35,0.28); font-size: 10.5px; color: var(--amber-soft); font-weight: 700; }
+    .ing-btn { padding: 5.5px 4px; border-radius: 8px; background: #2f2522; border: 1px solid rgba(255,220,170,0.16); font-size: 10.5px; font-weight: 700; color: var(--cream); }
+    .warmer-row { display: flex; flex-wrap: wrap; gap: 4px; font-size: 10px; color: var(--dim); min-height: 18px; align-items: center; }
+    .wchip { padding: 2px 6px; border-radius: 6px; background: rgba(245,166,35,0.2); border: 1px solid rgba(245,166,35,0.4); color: var(--amber-soft); font-weight: 700; font-size: 10px; }
 
     .ad-dock {
-      border-radius: 10px; background: #161a26; border: 1px solid rgba(255,224,175,0.15);
-      padding: 5px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--dim);
+      border-radius: 9px; background: #161a26; border: 1px solid rgba(255,224,175,0.15);
+      padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; color: var(--dim);
     }
-    .ad-badge { font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; background: rgba(245,166,35,0.2); color: var(--amber-soft); }
+    .ad-badge { font-size: 8.5px; font-weight: 800; padding: 2px 5px; border-radius: 4px; background: rgba(245,166,35,0.2); color: var(--amber-soft); }
 
     /* MODALS */
-    .backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82);
-      display: flex; align-items: center; justify-content: center; padding: 10px; overflow-y: auto;
-    }
-    .mcard {
-      width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto;
-      background: #1f1c22; border: 1px solid rgba(245,166,35,0.38); border-radius: 16px; padding: 14px 16px;
-      color: var(--cream); box-shadow: 0 18px 42px rgba(0,0,0,0.65);
-    }
+    .backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 10px; overflow-y: auto; }
+    .mcard { width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto; background: #1f1c22; border: 1px solid rgba(245,166,35,0.38); border-radius: 16px; padding: 14px 16px; color: var(--cream); box-shadow: 0 18px 42px rgba(0,0,0,0.65); }
     .mcard.paper { background: var(--cream); color: var(--ink); border: 2px solid #8a5b35; }
     .mhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .mhead h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--amber-soft); }
@@ -248,10 +197,10 @@
   <div class="app">
     <header class="hud">
       <div class="hud-left">
-        <span style="font-size:18px;">🏮</span>
+        <span style="font-size:17px;">🏮</span>
         <div>
           <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-            <h1 class="hud-title">Angkringan Tengah Malam</h1>
+            <h1 class="hud-title">Angkringan 2.5D</h1>
             <span id="hud-tier" class="tier-tag">Lv.1 Gerobak</span>
             <span id="hud-vip" class="vip-tag hidden">👑 VIP</span>
             <span id="hud-sup" class="sup-tag hidden">💖 SUPPORTER</span>
@@ -284,35 +233,21 @@
       </nav>
     </header>
 
-    <!-- DAILY MISSION BAR -->
     <div id="mission-bar" class="mission-bar">
-      <span id="mission-text">🎯 Misi Malam Ini: Layani 5 pelanggan (0/5)</span>
-      <span id="mission-reward" class="mono" style="color:var(--amber-soft);font-weight:800;">Hadiah: 💎 +10 Bara Emas</span>
+      <span id="mission-text">🎯 Misi Malam Ini: Layani 4 pelanggan (0/4)</span>
+      <span id="mission-reward" class="mono" style="color:var(--amber-soft);font-weight:800;">Hadiah: 💎 +10</span>
     </div>
 
     <main class="arena">
-      <!-- LEFT: STAGE + CHAOS EVENTS + CUSTOMERS + ETALASE + ADS -->
+      <!-- LEFT: 2.5D ANIMATED DIORAMA STAGE + ETALASE + AD -->
       <section class="col">
-        <div id="stage-box" class="stage">
-          <div class="stage-img"></div>
-          <div class="stage-scrim"></div>
-          <svg class="rain-svg" viewBox="0 0 640 240" preserveAspectRatio="none" aria-hidden="true">
-            <g stroke="#b9d6ff" stroke-width="1.4" stroke-linecap="round">
-              <line x1="60" y1="15" x2="50" y2="42"/><line x1="150" y1="30" x2="140" y2="58"/>
-              <line x1="250" y1="12" x2="240" y2="38"/><line x1="360" y1="22" x2="350" y2="48"/>
-              <line x1="470" y1="14" x2="460" y2="42"/><line x1="570" y1="26" x2="560" y2="54"/>
-              <line x1="110" y1="88" x2="100" y2="114"/><line x1="430" y1="84" x2="420" y2="110"/>
-            </g>
-          </svg>
-          <div class="stage-top">
+        <div id="stage-wrap" class="stage-wrap">
+          <canvas id="stage-canvas"></canvas>
+          <div class="stage-overlay-top">
             <div class="prog-track"><div id="night-progress" class="prog-fill"></div></div>
             <span id="stage-event" class="ev-pill hidden">🔥 FEVER 2X!</span>
           </div>
-
-          <!-- INTERACTIVE FUN CHAOS EVENT BANNER (Kucing Oren / Mati Lampu / Pengamen) -->
-          <div id="chaos-slot"></div>
-
-          <div id="seats-grid" class="seats"></div>
+          <div id="chaos-slot" class="chaos-wrap"></div>
         </div>
 
         <div class="panel">
@@ -342,7 +277,7 @@
           </div>
           <div id="grill-picker" class="grid3"></div>
           <div id="grill-bed" class="grill-bed"></div>
-          <button id="btn-fan" type="button" class="btn-fan">💨 Kipas Bara (Percepat Bakar)</button>
+          <button id="btn-fan" type="button" class="btn-fan">💨 Kipas Bara (Percepat Bakar + Percikan!)</button>
         </article>
 
         <article class="panel" style="flex:1;">
@@ -366,7 +301,7 @@
 
   <script>
     /* ========================================================================
-       1. NATIVE DUAL AUDIO ENGINE (16-bit WAV + WebAudio Buffer — Cool CPU)
+       1. NATIVE DUAL AUDIO ENGINE (16-bit WAV + WebAudio Buffer)
        ======================================================================== */
     const AUDIO_SR = 22050;
     function synthToneSamples(notes, totalSec, sr = AUDIO_SR) {
@@ -451,13 +386,13 @@
     const audio = new NativeAudio();
 
     /* ========================================================================
-       2. BUSINESS TIERS (Naik Kelas Usaha!) + MENUS + CHARACTERS + MISSIONS
+       2. DATA (Tiers, Menus, Characters with 2.5D Sprite Colors, Stories, Shop)
        ======================================================================== */
     const BUSINESS_TIERS = [
-      { level: 1, short: 'Lv.1 Gerobak', name: 'Gerobak Pinggir Gang', price: 0, minRep: 0, priceMult: 1.0, patBonus: 0, perk: 'Awal merintis di bawah bohlam kuning.' },
-      { level: 2, short: 'Lv.2 Lesehan', name: 'Angkringan Lesehan Lampu Hias', price: 160000, minRep: 35, priceMult: 1.18, patBonus: 0.1, unlockMenu: 'sate_kulit', perk: '+18% harga jual semua menu & buka menu Sate Kulit Krispi!' },
-      { level: 3, short: 'Lv.3 Kedai Kota', name: 'Kedai Angkringan Kota', price: 360000, minRep: 85, priceMult: 1.35, patBonus: 0.2, unlockMenu: 'susu_jahe', perk: '+35% harga jual semua menu & buka menu Susu Jahe Madu!' },
-      { level: 4, short: 'Lv.4 Legend', name: 'Angkringan Legend Nusantara', price: 720000, minRep: 160, priceMult: 1.55, patBonus: 0.35, perk: '+55% harga jual, pelanggan jauh lebih sabar & tip meledak!' },
+      { level: 1, short: 'Lv.1 Gerobak', name: 'Gerobak Pinggir Gang', price: 0, minRep: 0, priceMult: 1.0, patBonus: 0, perk: 'Gerobak kayu klasik dengan 1 bohlam hangat.' },
+      { level: 2, short: 'Lv.2 Lesehan', name: 'Angkringan Lesehan Lampu Hias', price: 150000, minRep: 30, priceMult: 1.18, patBonus: 0.12, unlockMenu: 'sate_kulit', perk: 'Tali lampu hias 2.5D + 18% harga menu & buka Sate Kulit!' },
+      { level: 3, short: 'Lv.3 Kedai Kota', name: 'Kedai Angkringan Kota', price: 340000, minRep: 75, priceMult: 1.35, patBonus: 0.22, unlockMenu: 'susu_jahe', perk: 'Papan neon hangat + 35% harga menu & buka Susu Jahe!' },
+      { level: 4, short: 'Lv.4 Legend', name: 'Angkringan Legend Nusantara', price: 680000, minRep: 140, priceMult: 1.55, patBonus: 0.35, perk: 'Lentera merah-emas megah + 55% harga & tip meledak!' },
     ];
 
     const MENU = {
@@ -489,20 +424,21 @@
       { key: 'sate_taichan', name: 'Taichan Matah', qty: 4, price: 19000, unlockedBy: 'recipe_taichan', icon: '🔥' },
     ];
     const WEATHERS = [
-      { id: 'cerah', name: 'Cerah Berbintang', icon: '🌙', tip: 'Sate Usus & Sate Puyuh laris manis!', drinkBias: 0.35, grillBias: 0.5, pat: 1.0, sp: 1.0 },
-      { id: 'gerimis', name: 'Gerimis Syahdu', icon: '🌧️', tip: 'Wedang Jahe & Kopi Joss melonjak 2x!', drinkBias: 0.65, grillBias: 0.25, pat: 1.15, sp: 0.96 },
-      { id: 'ramai', name: 'Malam Minggu Ramai', icon: '🏮', tip: 'Pembeli datang lebih cepat!', drinkBias: 0.42, grillBias: 0.48, pat: 0.92, sp: 1.24 },
-      { id: 'kabut', name: 'Angin Dingin', icon: '🍃', tip: 'Nasi Kucing & minuman hangat diminati.', drinkBias: 0.52, grillBias: 0.35, pat: 1.08, sp: 1.05 },
+      { id: 'cerah', name: 'Cerah Berbintang', icon: '🌙', tip: 'Sate Usus & Sate Puyuh laris manis!', drinkBias: 0.35, grillBias: 0.5, pat: 1.05, sp: 1.0 },
+      { id: 'gerimis', name: 'Gerimis Syahdu', icon: '🌧️', tip: 'Wedang Jahe & Kopi Joss melonjak 2x!', drinkBias: 0.65, grillBias: 0.25, pat: 1.2, sp: 0.92 },
+      { id: 'ramai', name: 'Malam Minggu', icon: '🏮', tip: 'Suasana meriah, pembeli lebih antusias!', drinkBias: 0.42, grillBias: 0.48, pat: 1.0, sp: 1.15 },
+      { id: 'kabut', name: 'Angin Dingin', icon: '🍃', tip: 'Nasi Kucing & minuman hangat diminati.', drinkBias: 0.52, grillBias: 0.35, pat: 1.12, sp: 1.0 },
     ];
     const CHARS = {
-      bima: { id: 'bima', name: 'Mas Bima', role: 'Ojol Malam', avatar: 'assets/char-bima.jpg', bio: 'Pejuang orderan tengah malam.' },
-      nisa: { id: 'nisa', name: 'Mbak Nisa', role: 'Perawat IGD', avatar: 'assets/char-nisa.jpg', bio: 'Pulang shift malam, suka wedang jahe.' },
-      rara: { id: 'rara', name: 'Kak Rara', role: 'Food Vlogger', avatar: 'assets/char-rara.svg', bio: 'Pemburu kuliner hidden gem!' },
-      darto: { id: 'darto', name: 'Pak Darto', role: 'Sesepuh', avatar: 'assets/char-darto.svg', bio: 'Pemilik resep rahasia Wedang Uwuh.' },
-      kevin: { id: 'kevin', name: 'Mas Kevin', role: 'Musisi Indie', avatar: 'assets/char-kevin.svg', bio: 'Penulis lagu di bawah bohlam kuning.' },
+      bima: { id: 'bima', name: 'Mas Bima', role: 'Ojol Malam', avatar: 'assets/char-bima.jpg', shirt: '#2a6b4f', skin: '#e8b68c', hat: 'none', hair: '#1d1816' },
+      nisa: { id: 'nisa', name: 'Mbak Nisa', role: 'Perawat IGD', avatar: 'assets/char-nisa.jpg', shirt: '#e6d8be', skin: '#f0c49e', hat: 'hijab', hatCol: '#7b9c82' },
+      rara: { id: 'rara', name: 'Kak Rara', role: 'Food Vlogger', avatar: 'assets/char-rara.svg', shirt: '#d99832', skin: '#f1c6a0', hat: 'glasses', hair: '#241b1c' },
+      darto: { id: 'darto', name: 'Pak Darto', role: 'Sesepuh', avatar: 'assets/char-darto.svg', shirt: '#7a4929', skin: '#dca67e', hat: 'peci', hatCol: '#1b1d24' },
+      kevin: { id: 'kevin', name: 'Mas Kevin', role: 'Musisi Indie', avatar: 'assets/char-kevin.svg', shirt: '#9c3a2f', skin: '#ebb994', hat: 'beanie', hatCol: '#3d6661' },
     };
     const CRITIC_BOSS = {
-      id: 'critic', name: 'Chef Hendra', role: 'Kritikus Galak!', avatar: 'assets/char-darto.svg', isBoss: true,
+      id: 'critic', name: 'Chef Hendra', role: 'Kritikus Galak!', avatar: 'assets/char-darto.svg',
+      shirt: '#f8fafc', skin: '#e5b288', hat: 'chef', hatCol: '#ffffff', isBoss: true,
     };
     const STORIES = [
       { id: 'bima_1', charId: 'bima', minDay: 1, title: 'Orderan Fiktif Jam 11 Malam', lines: ['Mas Bima menghela napas, jaketnya basah embun.', '"Tadi kena cancel sepihak... Untung gerobakmu masih buka, Mas."'], choices: [{ text: '"Minum hangat dulu Mas, rezeki nggak ke mana."', reply: '"Makasih Mas! Besok aku ajak teman pangkalan ke sini!"', hearts: 2, rep: 12, cash: 10000 }, { text: '"Duduk santai aja, anggap rumah sendiri."', reply: '"Angkringan paling nyaman se-kota! Nih tip lebih buat arang."', hearts: 2, rep: 9, cash: 15000 }] },
@@ -537,7 +473,7 @@
     const PAY_METHODS = [{ id: 'gplay', label: '▶️ Google Play / QRIS' }, { id: 'gopay', label: '💚 GoPay / ShopeePay' }, { id: 'dana', label: '💙 DANA / OVO' }, { id: 'va', label: '🏦 VA BCA / Mandiri' }];
 
     /* ========================================================================
-       3. STATE & EXCITING 4Hz ENGINE (Combo/Fever, Chaos Events, Boss, Missions)
+       3. STATE & RELAXED-PACING GAME ENGINE
        ======================================================================== */
     const SAVE_KEY = 'angkringan_mobile_v1';
     function defState() {
@@ -568,26 +504,34 @@
 
     let state = loadState();
     audio.on = state.soundOn;
-    const NIGHT_SEC = 85, TICK_MS = 250;
+    const NIGHT_SEC = 95;
+    const LOGIC_MS = 200; // 5Hz logic tick
     let phase = 'prep', paused = false, elapsed = 0;
     let weather = WEATHERS[(state.day - 1) % WEATHERS.length];
     let seats = [null, null, null], grill = [], cup = [], warmer = [];
-    let spawnT = 0.8, assistT = 4.0, timer = null;
+    let spawnT = 1.6, assistT = 4.2, logicTimer = null;
     let combo = 0, feverLeft = 0, buskerBuffLeft = 0;
-    let chaosEvent = null, chaosCooldown = 14, bossSpawned = false, stDone = false;
+    let chaosEvent = null, chaosCooldown = 18, bossSpawned = false, stDone = false;
     let mission = null;
     let stats = { served: 0, missed: 0, perfects: 0, maxCombo: 0, gross: 0, perf: 0, tip: 0, story: 0, bonus: 0, doubled: false };
 
+    // 2.5D Visual Particles & Leaving Guests
+    const particles = [];
+    const floatTexts = [];
+    const leavingGuests = [];
+    const rainDrops = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), v: 0.55 + Math.random() * 0.45 }));
+    let catSprite = null; // { x, y, targetX, happy }
+    let buskerSprite = null; // { x, strumming }
+
     function createMissionForDay(day) {
       const pool = [
-        { type: 'served', target: Math.min(9, 4 + day), progress: 0, rewardGems: 10, label: (m) => `Layani ${m.target} pelanggan malam ini (${m.progress}/${m.target})` },
+        { type: 'served', target: Math.min(7, 3 + day), progress: 0, rewardGems: 10, label: (m) => `Layani ${m.target} pelanggan malam ini (${m.progress}/${m.target})` },
         { type: 'combo', target: 3, progress: 0, rewardGems: 12, label: (m) => `Capai Combo Streak x${m.target} tanpa gagal (${m.progress}/${m.target})` },
         { type: 'perfect', target: 2, progress: 0, rewardGems: 12, label: (m) => `Angkat ${m.target} sate Matang Sempurna (${m.progress}/${m.target})` },
       ];
       return { ...pool[(day - 1) % pool.length], completed: false };
     }
     mission = createMissionForDay(state.day);
-
     function initGrill() { grill = Array.from({ length: 4 + (state.upgrades.grill_cast_iron || 0) }, () => null); }
     initGrill();
     function zone() { return state.upgrades.grill_cast_iron >= 2 ? { min: 58, max: 90 } : { min: 62, max: 86 }; }
@@ -601,17 +545,40 @@
       const box = document.getElementById('toasts');
       if (box.children.length >= 2) box.firstElementChild.remove();
       const d = document.createElement('div'); d.className = 'toast ' + cls; d.textContent = msg;
-      box.appendChild(d); setTimeout(() => d.remove(), 2300);
+      box.appendChild(d); setTimeout(() => d.remove(), 2200);
+    }
+
+    function spawnParticles(nx, ny, color, count = 8, kind = 'spark') {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: nx, y: ny,
+          vx: (Math.random() - 0.5) * (kind === 'smoke' ? 0.03 : 0.16),
+          vy: kind === 'smoke' ? -(0.06 + Math.random() * 0.06) : -(0.12 + Math.random() * 0.18),
+          r: kind === 'smoke' ? 4 + Math.random() * 5 : 2 + Math.random() * 2.5,
+          life: 1.0,
+          decay: kind === 'smoke' ? 0.7 : 1.5,
+          color, kind,
+        });
+      }
+      if (particles.length > 75) particles.splice(0, particles.length - 75);
+    }
+
+    function addFloatText(nx, ny, text, color = '#9be0b1') {
+      floatTexts.push({ x: nx, y: ny, text, color, life: 1.0 });
+    }
+
+    function seatCoords(idx) {
+      // Normalized 2.5D perspective bench coordinates (left, center, right)
+      const xs = [0.22, 0.50, 0.78];
+      return { x: xs[idx], y: 0.79 };
     }
 
     function updateMission(type, val, isMax = false) {
       if (!mission || mission.completed || mission.type !== type) return;
       mission.progress = isMax ? Math.max(mission.progress, val) : mission.progress + val;
       if (mission.progress >= mission.target) {
-        mission.progress = mission.target;
-        mission.completed = true;
-        state.gems += mission.rewardGems;
-        saveState();
+        mission.progress = mission.target; mission.completed = true;
+        state.gems += mission.rewardGems; saveState();
         audio.play('fever');
         toast(`🎯 MISI SELESAI! Hadiah 💎 +${mission.rewardGems} Bara Emas!`, 'fever');
       }
@@ -620,39 +587,40 @@
 
     function startNight() {
       phase = 'live'; paused = false; elapsed = 0; seats = [null, null, null]; cup = []; warmer = []; initGrill();
-      spawnT = 0.7; assistT = 4.0; combo = 0; feverLeft = 0; buskerBuffLeft = 0;
-      chaosEvent = null; chaosCooldown = 13 + Math.random() * 6; bossSpawned = false; stDone = false;
+      leavingGuests.length = 0; particles.length = 0; floatTexts.length = 0; catSprite = null; buskerSprite = null;
+      spawnT = 1.5; assistT = 4.2; combo = 0; feverLeft = 0; buskerBuffLeft = 0;
+      chaosEvent = null; chaosCooldown = 19 + Math.random() * 8; bossSpawned = false; stDone = false;
       mission = createMissionForDay(state.day);
       stats = { served: 0, missed: 0, perfects: 0, maxCombo: 0, gross: 0, perf: 0, tip: 0, story: 0, bonus: 0, doubled: false };
       document.body.classList.remove('fever-on');
       audio.startBgm(); audio.play('sizzle');
-      if (timer) clearInterval(timer);
-      timer = setInterval(tick, TICK_MS);
+      if (logicTimer) clearInterval(logicTimer);
+      logicTimer = setInterval(logicTick, LOGIC_MS);
       renderAll();
-      toast(`🏮 Malam ke-${state.day} buka! Kejar Combo x4 buat FEVER 2X!`, 'good');
+      toast(`🏮 Malam ke-${state.day} buka! Nikmati suasana 2.5D angkringan!`, 'good');
     }
 
     function finishNight() {
-      phase = 'recap';
-      chaosEvent = null; feverLeft = 0;
+      phase = 'recap'; chaosEvent = null; feverLeft = 0; catSprite = null; buskerSprite = null;
       document.body.classList.remove('fever-on');
-      if (timer) { clearInterval(timer); timer = null; }
+      if (logicTimer) { clearInterval(logicTimer); logicTimer = null; }
       saveState(); renderAll(); openRecap();
     }
 
-    /* --- FUN CHAOS EVENTS (Kucing Oren, Mati Lampu, Pengamen) --- */
     function triggerChaosEvent() {
       const types = ['cat', 'blackout', 'busker'];
       const pick = types[Math.floor(Math.random() * types.length)];
       audio.play('alert');
       if (pick === 'cat') {
-        chaosEvent = { type: 'cat', timer: 7.5 };
-        toast('🐱 KUCING OREN mengincar sate di gerobak! Cepat tap!', 'warn');
+        chaosEvent = { type: 'cat', timer: 9.0 };
+        catSprite = { x: 0.04, y: 0.67, targetX: 0.62, happy: false };
+        toast('🐱 KUCING OREN mengendap ke gerobak! Tap kucingnya / Kasih Ikan!', 'warn');
       } else if (pick === 'blackout') {
-        chaosEvent = { type: 'blackout', tapsLeft: 3, timer: 9.0 };
+        chaosEvent = { type: 'blackout', tapsLeft: 3, timer: 10.5 };
         toast('⚡ MATI LAMPU! Tarik genset 3x secepatnya!', 'warn');
       } else {
-        chaosEvent = { type: 'busker', timer: 8.5 };
+        chaosEvent = { type: 'busker', timer: 9.5 };
+        buskerSprite = { x: 0.92, y: 0.66 };
         toast('🎸 Pengamen jalanan mampir menghibur pelanggan!', 'good');
       }
       renderChaos();
@@ -662,94 +630,103 @@
       if (!chaosEvent) return;
       if (chaosEvent.type === 'cat') {
         chaosEvent = null;
+        if (catSprite) {
+          spawnParticles(catSprite.x, catSprite.y - 0.05, '#ff8aa8', 10, 'heart');
+          addFloatText(catSprite.x, catSprite.y - 0.1, '🐱 +Rp 15.000!', '#ffd584');
+          catSprite.happy = true;
+          setTimeout(() => { catSprite = null; }, 1200);
+        }
         state.cash += 15000; stats.bonus += 15000; state.rep += 4;
         audio.play('perfect');
-        toast('🐱 Kucing Oren kenyang & jadi maskot lucu! +Rp 15.000 & ⭐+4!', 'good');
+        toast('🐱 Kucing Oren kenyang & menggemaskan! +Rp 15.000 & ⭐+4!', 'good');
       } else if (chaosEvent.type === 'blackout') {
         chaosEvent.tapsLeft -= 1;
+        spawnParticles(0.5, 0.45, '#fde047', 10, 'spark');
         audio.play('sizzle');
         if (chaosEvent.tapsLeft <= 0) {
           chaosEvent = null;
           state.rep += 6; state.cash += 10000; stats.bonus += 10000;
+          addFloatText(0.5, 0.35, '💡 GENSET NYALA! +Rp 10.000', '#fde047');
           audio.play('fever');
           toast('💡 GENSET NYALA! Pelanggan tepuk tangan (+Rp 10.000)!', 'good');
         }
       } else if (chaosEvent.type === 'busker') {
         if (action === 'pay' && state.cash >= 5000) {
-          state.cash -= 5000; buskerBuffLeft = 20;
+          state.cash -= 5000; buskerBuffLeft = 24;
           seats.forEach((g) => { if (g) g.patience = Math.min(100, g.patience + 30); });
+          spawnParticles(0.86, 0.56, '#6ee7b7', 10, 'spark');
+          addFloatText(0.82, 0.48, '🎵 +30% Sabar!', '#6ee7b7');
           audio.play('perfect');
           toast('🎸 Musik syahdu! Semua pembeli +30% sabar & +15% tip!', 'good');
         } else {
           audio.play('click');
           toast('🎸 Pengamen pamit dengan sopan.');
+          buskerSprite = null;
         }
         chaosEvent = null;
       }
-      saveState();
-      renderChaos();
-      renderHud();
+      saveState(); renderChaos(); renderHud();
     }
 
-    function tick() {
+    function logicTick() {
       if (phase !== 'live' || paused) return;
-      const dt = TICK_MS / 1000;
+      const dt = LOGIC_MS / 1000;
       elapsed += dt;
       if (elapsed >= NIGHT_SEC) { finishNight(); return; }
 
-      // Fever & Busker timers
       if (feverLeft > 0) {
         feverLeft = Math.max(0, feverLeft - dt);
-        if (feverLeft === 0) {
-          document.body.classList.remove('fever-on');
-          toast('🔥 Demam Malam selesai — jaga Combo lagi!');
-        }
+        if (feverLeft === 0) { document.body.classList.remove('fever-on'); toast('🔥 Demam Malam selesai — jaga Combo lagi!'); }
       }
-      if (buskerBuffLeft > 0) buskerBuffLeft = Math.max(0, buskerBuffLeft - dt);
+      if (buskerBuffLeft > 0) {
+        buskerBuffLeft = Math.max(0, buskerBuffLeft - dt);
+        if (buskerBuffLeft === 0) buskerSprite = null;
+      }
 
-      // Chaos event countdown / spawn
+      // Chaos event countdown
       if (chaosEvent) {
         chaosEvent.timer -= dt;
         if (chaosEvent.timer <= 0) {
           if (chaosEvent.type === 'cat') {
-            // Cat steals a skewer!
             const activeSlot = grill.findIndex((s) => s && !s.burnt);
             if (activeSlot !== -1) { grill[activeSlot] = null; renderGrill(); }
             else if (state.stock.sate_usus > 0) { state.stock.sate_usus--; renderStations(); }
-            audio.play('burn');
-            toast('😹 Telat! Kucing Oren kabur bawa 1 tusuk sate!', 'warn');
+            catSprite = null;
+            audio.play('burn'); toast('😹 Telat! Kucing Oren kabur bawa 1 tusuk sate!', 'warn');
           } else if (chaosEvent.type === 'blackout') {
-            seats.forEach((g) => { if (g) g.patience = Math.max(5, g.patience - 22); });
-            audio.play('burn');
-            toast('💡 Lampu PLN nyala sendiri, pembeli sempat gelisah!', 'warn');
+            seats.forEach((g) => { if (g) g.patience = Math.max(10, g.patience - 18); });
+            audio.play('burn'); toast('💡 Lampu PLN nyala sendiri, pembeli sempat gelisah!', 'warn');
+          } else {
+            buskerSprite = null;
           }
-          chaosEvent = null;
-          renderChaos();
+          chaosEvent = null; renderChaos();
         } else {
           const ct = document.getElementById('chaos-timer');
           if (ct) ct.textContent = Math.ceil(chaosEvent.timer) + 's';
         }
       } else {
         chaosCooldown -= dt;
-        if (chaosCooldown <= 0 && elapsed < NIGHT_SEC - 14) {
-          chaosCooldown = 26 + Math.random() * 10;
+        if (chaosCooldown <= 0 && elapsed < NIGHT_SEC - 16) {
+          chaosCooldown = 28 + Math.random() * 10;
           triggerChaosEvent();
         }
       }
 
-      // Grill progression (faster in Fever Mode!)
-      const feverSpd = feverLeft > 0 ? 1.38 : 1;
+      // Grill progression + live smoke puffs on 2.5D brazier!
+      const feverSpd = feverLeft > 0 ? 1.35 : 1;
       const spd = (1 + (state.upgrades.bamboo_blower || 0) * 0.28) * feverSpd;
-      const slow = state.upgrades.grill_cast_iron >= 2 ? 0.72 : 1;
+      const slow = state.upgrades.grill_cast_iron >= 2 ? 0.7 : 1;
       const z = zone();
-      let grillDirty = false;
+      let grillDirty = false, activeGrillCount = 0;
       grill.forEach((s, i) => {
         if (!s || s.burnt) return;
+        activeGrillCount++;
         const prev = s.stage;
         const base = 100 / (MENU[s.itemId].cookTime || 5.4);
-        s.progress = Math.min(100, s.progress + (s.progress > 86 ? base * 0.65 * slow : base * spd) * dt);
+        s.progress = Math.min(100, s.progress + (s.progress > 86 ? base * 0.6 * slow : base * spd) * dt);
         if (s.progress >= 100) {
           s.burnt = true; s.stage = 'burnt'; combo = 0;
+          spawnParticles(0.64, 0.48, '#555', 6, 'smoke');
           audio.play('burn'); toast(`⚠️ ${MENU[s.itemId].name} gosong! Combo reset.`, 'warn');
         }
         else if (s.progress >= z.min && s.progress <= z.max) s.stage = 'perf';
@@ -758,48 +735,55 @@
         if (s.stage !== prev) grillDirty = true;
         else { const b = document.getElementById('gf-' + i); if (b) b.style.width = s.progress + '%'; }
       });
+      if (activeGrillCount > 0 && Math.random() < 0.45) {
+        spawnParticles(0.63 + (Math.random() - 0.5) * 0.04, 0.47, 'rgba(235,230,225,0.45)', 1, 'smoke');
+      }
       if (grillDirty) renderGrill();
 
-      // Customer patience (blackout drains faster!)
+      // RELAXED Customer Patience
       const tier = currentTier();
       const patM = (1 + (state.upgrades.rain_canopy || 0) * 0.22 + tier.patBonus) * weather.pat;
-      const blackoutMult = chaosEvent?.type === 'blackout' ? 1.85 : 1;
+      const blkMult = chaosEvent?.type === 'blackout' ? 1.55 : 1;
       let seatsDirty = false;
       for (let i = 0; i < 3; i++) {
         const g = seats[i]; if (!g) continue;
-        g.patience -= ((100 / g.maxPat / patM) * blackoutMult) * dt;
-        if (g.patience <= 0) {
-          seats[i] = null; stats.missed++; combo = 0;
-          state.rep = Math.max(0, state.rep - (g.char.isBoss ? 8 : 2));
-          seatsDirty = true;
-          audio.play('burn');
-          toast(g.char.isBoss ? '😡 Chef Hendra kecewa & pergi! Reputasi -8' : `😔 ${g.char.name} menunggu terlalu lama.`, 'warn');
-        } else {
-          const b = document.getElementById('pb-' + i);
-          if (b) { b.style.width = Math.max(0, g.patience) + '%'; b.style.background = g.patience > 55 ? '#499b6a' : g.patience > 28 ? '#e69f28' : '#d94f4f'; }
+        // Only drain patience once guest has walked up and sat down!
+        if (g.state === 'seated') {
+          g.patience -= ((100 / g.maxPat / patM) * blkMult) * dt;
+          if (g.patience <= 0) {
+            leavingGuests.push({ char: g.char, x: g.x, y: g.y, vx: g.x < 0.5 ? -0.28 : 0.28, happy: false });
+            seats[i] = null; stats.missed++; combo = 0;
+            state.rep = Math.max(0, state.rep - (g.char.isBoss ? 6 : 2));
+            seatsDirty = true; audio.play('burn');
+            toast(g.char.isBoss ? '😡 Chef Hendra kecewa & pergi!' : `😔 ${g.char.name} menunggu terlalu lama.`, 'warn');
+          }
         }
       }
 
-      // Spawn guests (including Boss Critic around 38s!)
+      // RELAXED Customer Spawn Pacing!
+      const activeCount = seats.filter(Boolean).length;
+      const maxConcurrent = state.day === 1 ? 2 : 3;
       spawnT -= dt;
-      if (spawnT <= 0) {
+      if (spawnT <= 0 && activeCount < maxConcurrent) {
         const emp = seats.findIndex((x) => !x);
         if (emp !== -1) {
-          const shouldBoss = !bossSpawned && elapsed > 32 && (state.day >= 2 || stats.served >= 3);
+          const shouldBoss = !bossSpawned && elapsed > 38 && (state.day >= 2 || stats.served >= 3);
           if (shouldBoss) { bossSpawned = true; spawnGuest(emp, true); }
           else spawnGuest(emp, false);
           autoWarmer(); seatsDirty = true;
         }
-        spawnT = Math.max(3.6, 6.4 - state.day * 0.3) / weather.sp;
+        // Much calmer spawn delay: ~10s on Day 1, gradually speeding to ~6.5s on Day 5+
+        const baseDelay = Math.max(6.4, 10.6 - (state.day - 1) * 0.85);
+        spawnT = baseDelay / weather.sp;
       }
 
       // Assistant Mas Tono
       if (state.upgrades.assistant_tono > 0) {
         assistT -= dt;
         if (assistT <= 0) {
-          assistT = 4.0;
+          assistT = 4.2;
           for (let i = 0; i < 3; i++) {
-            const g = seats[i]; if (!g) continue;
+            const g = seats[i]; if (!g || g.state !== 'seated') continue;
             const o = g.orders.find((x) => !x.done && MENU[x.itemId].station === 'etalase');
             if (o && (state.stock[MENU[o.itemId].stockKey] || 0) > 0) {
               state.stock[MENU[o.itemId].stockKey]--; deliver(i, o, 'normal', true); seatsDirty = true; renderStations();
@@ -818,30 +802,33 @@
       document.getElementById('hud-clock').textContent = clockStr();
       document.getElementById('night-progress').style.width = Math.min(100, (elapsed / NIGHT_SEC) * 100) + '%';
       renderFeverBadge();
-      if (seatsDirty) { renderSeats(); renderHud(); }
+      if (seatsDirty) renderHud();
     }
 
     function spawnGuest(idx, isBoss = false) {
       const ms = Object.values(MENU).filter(unlocked);
       const gs = ms.filter((m) => m.station === 'grill'), ds = ms.filter((m) => m.station === 'brew'), es = ms.filter((m) => m.station === 'etalase');
       const pick = () => { const r = Math.random(); if (r < weather.drinkBias) return ds[Math.floor(Math.random() * ds.length)]; if (r < weather.drinkBias + weather.grillBias) return gs[Math.floor(Math.random() * gs.length)]; return es[Math.floor(Math.random() * es.length)]; };
+      const target = seatCoords(idx);
+      const startX = idx === 0 ? -0.08 : idx === 2 ? 1.08 : (Math.random() < 0.5 ? -0.08 : 1.08);
 
       if (isBoss) {
         const orders = [
           { itemId: gs[Math.floor(Math.random() * gs.length)].id, done: false, q: 'normal' },
           { itemId: ds[Math.floor(Math.random() * ds.length)].id, done: false, q: 'normal' },
         ];
-        seats[idx] = { char: CRITIC_BOSS, orders, patience: 100, maxPat: 36 };
+        seats[idx] = { char: CRITIC_BOSS, orders, patience: 100, maxPat: 52, x: startX, y: target.y, tx: target.x, state: 'walking', bob: 0 };
         audio.play('alert');
-        toast('👨‍⚖️ BOS KRITIKUS Chef Hendra datang! Layani cepat = +💎 8 Bara Emas!', 'fever');
+        toast('👨‍⚖️ BOS KRITIKUS Chef Hendra datang! Layani = +💎 8 Bara Emas!', 'fever');
         return;
       }
 
       const list = Object.values(CHARS), active = seats.filter(Boolean).map((s) => s.char.id);
       const pool = list.filter((c) => !active.includes(c.id));
       const char = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
-      const cnt = state.day >= 2 && Math.random() < 0.58 ? 2 : 1;
-      seats[idx] = { char, orders: Array.from({ length: cnt }, () => ({ itemId: pick().id, done: false, q: 'normal' })), patience: 100, maxPat: 38 + Math.min(10, (state.hearts[char.id] || 0) * 2) };
+      const cnt = state.day >= 2 && Math.random() < 0.45 ? 2 : 1;
+      // Generous patience: 58–68 seconds!
+      seats[idx] = { char, orders: Array.from({ length: cnt }, () => ({ itemId: pick().id, done: false, q: 'normal' })), patience: 100, maxPat: 58 + Math.min(12, (state.hearts[char.id] || 0) * 2), x: startX, y: target.y, tx: target.x, state: 'walking', bob: 0 };
       audio.play('bell');
     }
 
@@ -859,7 +846,8 @@
 
     function deliver(si, order, q, silent = false) {
       const g = seats[si]; if (!g) return;
-      order.done = true; order.q = q; g.patience = Math.min(100, g.patience + 20);
+      order.done = true; order.q = q; g.patience = Math.min(100, g.patience + 24);
+      spawnParticles(g.x, g.y - 0.16, '#ffd584', 6, 'spark');
       if (!g.orders.every((x) => x.done)) return;
 
       combo += 1;
@@ -867,14 +855,14 @@
       updateMission('combo', combo, true);
 
       if (combo >= 4 && feverLeft <= 0) {
-        feverLeft = 12;
+        feverLeft = 14;
         document.body.classList.add('fever-on');
+        spawnParticles(0.5, 0.35, '#fbbf24', 18, 'spark');
         audio.play('fever');
-        toast('🔥 DEMAM MALAM (FEVER 2X UANG & BAKAR CEPAT 12 DETIK)!', 'fever');
+        toast('🔥 DEMAM MALAM (FEVER 2X UANG & BAKAR CEPAT 14 DETIK)!', 'fever');
       }
 
-      const tier = currentTier();
-      const feverMult = feverLeft > 0 ? 2 : 1;
+      const tier = currentTier(), feverMult = feverLeft > 0 ? 2 : 1;
       let base = 0, perf = 0, dm = 1 + (state.upgrades.copper_kettle || 0) * 0.2;
       g.orders.forEach((o) => {
         const m = MENU[o.itemId];
@@ -883,23 +871,24 @@
         else if (o.q === 'perfect') perf += Math.round(p * 0.35);
         base += p;
       });
-
       const th = THEMES.find((t) => t.id === state.theme);
       const comboBonus = Math.min(0.4, (combo - 1) * 0.1);
       const tip = Math.round(base * ((state.vip ? 0.2 : 0) + (state.upgrades.assistant_tono ? 0.15 : 0) + (th?.tip || 0) + (buskerBuffLeft > 0 ? 0.15 : 0) + comboBonus + (g.patience >= 65 ? 0.15 : 0.05)));
       let tot = (base + perf + tip) * feverMult;
 
+      spawnParticles(g.x, g.y - 0.18, '#6ee7b7', 12, 'coin');
+      addFloatText(g.x, g.y - 0.24, `+${rp(tot)}${combo >= 2 ? ` x${combo}!` : ''}`, g.char.isBoss ? '#fde047' : '#9be0b1');
+      leavingGuests.push({ char: g.char, x: g.x, y: g.y, vx: g.x < 0.5 ? -0.32 : 0.32, happy: true });
+
       if (g.char.isBoss) {
-        tot += 45000;
-        state.gems += 8;
-        state.rep += 15;
+        tot += 45000; state.gems += 8; state.rep += 15;
         audio.play('fever');
         toast(`🏆 Chef Hendra TERPUKAU! +${rp(tot)} & 💎 +8 Bara Emas!`, 'fever');
       } else {
         state.rep += 2;
         state.hearts[g.char.id] = Math.min(10, (state.hearts[g.char.id] || 0) + 0.25);
         audio.play('coin');
-        if (!silent) toast(`💰 ${g.char.name} puas! +${rp(tot)}${combo >= 2 ? ` (Combo x${combo}!)` : ''}`, 'good');
+        if (!silent) toast(`💰 ${g.char.name} puas! +${rp(tot)}`, 'good');
       }
 
       state.cash += tot;
@@ -913,7 +902,456 @@
     function matchDrink() { if (!cup.length) return null; const k = [...cup].sort().join(','); return Object.values(MENU).find((m) => m.station === 'brew' && unlocked(m) && [...m.recipe].sort().join(',') === k) || null; }
 
     /* ========================================================================
-       4. RENDERERS
+       4. 2.5D ANIMATED DIORAMA RENDERER (Cool 25 FPS Canvas Engine!)
+       ======================================================================== */
+    const canvas = document.getElementById('stage-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 640, ch = 260, animTime = 0, lastDraw = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      cw = Math.max(320, Math.floor(rect.width));
+      ch = Math.max(225, Math.floor(rect.height));
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 50);
+
+    // Tap directly on 2.5D Kucing Oren on canvas!
+    canvas.addEventListener('click', (e) => {
+      if (!catSprite || !chaosEvent || chaosEvent.type !== 'cat') return;
+      const r = canvas.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      if (Math.hypot(nx - catSprite.x, ny - catSprite.y) < 0.14) {
+        handleChaosAction('feed');
+      }
+    });
+
+    function drawRoundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function draw25DCharacter(c, x, y, scale, bobY, isSeated, mood, isBoss) {
+      ctx.save();
+      ctx.translate(x, y + bobY);
+      ctx.scale(scale, scale);
+
+      // 2.5D ground contact shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath();
+      ctx.ellipse(0, 14 - bobY, 17, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs (walking or seated)
+      ctx.fillStyle = '#252b3b';
+      if (isSeated) {
+        ctx.fillRect(-10, 2, 7, 11);
+        ctx.fillRect(3, 2, 7, 11);
+      } else {
+        const legSwing = Math.sin(animTime * 11) * 4;
+        ctx.fillRect(-9, 1 + legSwing * 0.5, 6, 13);
+        ctx.fillRect(3, 1 - legSwing * 0.5, 6, 13);
+      }
+
+      // 2.5D Torso with warm highlight side & shaded side
+      drawRoundRect(-14, -18, 28, 23, 8);
+      ctx.fillStyle = c.shirt || '#3c6e5c';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.fillRect(4, -17, 9, 21);
+
+      // Boss Gold Sash
+      if (isBoss) {
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(0, -28, 12.5, 0, Math.PI * 2);
+      ctx.fillStyle = c.skin || '#ebb890';
+      ctx.fill();
+
+      // Hats / Hair / Hijab
+      if (c.hat === 'hijab') {
+        ctx.beginPath();
+        ctx.arc(0, -29, 14, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(13, -15); ctx.lineTo(-13, -15); ctx.closePath();
+        ctx.fillStyle = c.hatCol; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -27, 9.5, 0, Math.PI * 2); ctx.fillStyle = c.skin; ctx.fill();
+      } else if (c.hat === 'peci') {
+        drawRoundRect(-11, -43, 22, 10, 3);
+        ctx.fillStyle = '#1b1d24'; ctx.fill();
+      } else if (c.hat === 'beanie') {
+        ctx.beginPath(); ctx.arc(0, -34, 12.5, Math.PI, 0); ctx.fillStyle = c.hatCol; ctx.fill();
+      } else if (c.hat === 'chef') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-10, -45, 20, 10);
+        ctx.beginPath(); ctx.arc(-6, -46, 6, 0, Math.PI * 2); ctx.arc(0, -49, 7, 0, Math.PI * 2); ctx.arc(6, -46, 6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(0, -32, 12.5, Math.PI * 0.95, Math.PI * 2.05); ctx.fillStyle = c.hair || '#1e1918'; ctx.fill();
+      }
+
+      // Eyes & Expression
+      ctx.fillStyle = '#241812';
+      ctx.beginPath(); ctx.arc(-4, -27, 1.7, 0, Math.PI * 2); ctx.arc(4, -27, 1.7, 0, Math.PI * 2); ctx.fill();
+      if (c.hat === 'glasses') {
+        ctx.strokeStyle = '#5a3818'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(-4, -27, 4, 0, Math.PI * 2); ctx.arc(4, -27, 4, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.strokeStyle = '#5a2d1f'; ctx.lineWidth = 1.5; ctx.beginPath();
+      if (mood === 'sad') ctx.arc(0, -20, 3.5, Math.PI * 1.15, Math.PI * 1.85);
+      else ctx.arc(0, -24, 3.8, 0.15, Math.PI - 0.15);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function draw25DCart(tierLvl, isBlackout, isFever) {
+      const cx = cw * 0.5, cy = ch * 0.54;
+      const sway = Math.sin(animTime * 2.2) * 3.5;
+
+      // 1. 2.5D Isometric Wooden Cart Body (Front + Side Extrusion)
+      const w = Math.min(270, cw * 0.46), h = 50;
+      const left = cx - w / 2, top = cy - 4;
+
+      // Ground shadow under cart
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(cx + 8, top + h + 16, w * 0.56, 13, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Side 3D panel (right depth face)
+      ctx.fillStyle = '#472a16';
+      ctx.beginPath();
+      ctx.moveTo(left + w, top); ctx.lineTo(left + w + 18, top - 10);
+      ctx.lineTo(left + w + 18, top + h - 10); ctx.lineTo(left + w, top + h);
+      ctx.closePath(); ctx.fill();
+
+      // Front wooden face
+      ctx.fillStyle = tierLvl >= 4 ? '#7c4824' : '#653c1f';
+      drawRoundRect(left, top, w, h, 4); ctx.fill();
+      ctx.strokeStyle = '#2d180c'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Countertop 3D bevel
+      ctx.fillStyle = '#996238';
+      ctx.beginPath();
+      ctx.moveTo(left - 8, top); ctx.lineTo(left + 10, top - 11);
+      ctx.lineTo(left + w + 22, top - 11); ctx.lineTo(left + w + 6, top);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7a4b28';
+      ctx.fillRect(left - 8, top, w + 14, 7);
+
+      // Wooden wheel (2.5D oval)
+      ctx.strokeStyle = '#3b2110'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx - 20, top + h + 4, 18, 16, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Posts
+      ctx.fillStyle = '#5c361c';
+      ctx.fillRect(left + 10, top - 66, 8, 66);
+      ctx.fillRect(left + w - 18, top - 66, 8, 66);
+
+      // Glass Etalase Box on Left of Counter
+      ctx.fillStyle = 'rgba(255, 240, 210, 0.16)';
+      ctx.strokeStyle = '#b57f4e'; ctx.lineWidth = 1.6;
+      ctx.fillRect(left + 24, top - 34, 62, 30);
+      ctx.strokeRect(left + 24, top - 34, 62, 30);
+      // Nasi Kucing triangles inside
+      ctx.fillStyle = '#4e9658';
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath(); ctx.moveTo(left + 30 + i * 16, top - 6); ctx.lineTo(left + 38 + i * 16, top - 22); ctx.lineTo(left + 46 + i * 16, top - 6); ctx.closePath(); ctx.fill();
+      }
+
+      // Kettle in Center
+      ctx.fillStyle = state.upgrades.copper_kettle > 0 ? '#d98c4a' : '#aeb5c2';
+      ctx.beginPath(); ctx.ellipse(cx + 2, top - 13, 13, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Glowing Charcoal Brazier on Right of Counter (always glows even in blackout!)
+      const bx = left + w - 42, by = top - 8;
+      const emberPulse = 0.72 + Math.sin(animTime * 7) * 0.25;
+      const eGrad = ctx.createRadialGradient(bx, by - 4, 2, bx, by - 4, isFever ? 42 : 28);
+      eGrad.addColorStop(0, `rgba(255, ${isFever ? 210 : 120}, 45, ${0.75 * emberPulse})`);
+      eGrad.addColorStop(1, 'rgba(232, 93, 52, 0)');
+      ctx.fillStyle = eGrad;
+      ctx.beginPath(); ctx.arc(bx, by - 4, isFever ? 42 : 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3d2215';
+      ctx.fillRect(bx - 18, by - 6, 36, 10);
+      ctx.fillStyle = isFever ? '#fde047' : '#ff6b35';
+      ctx.beginPath(); ctx.ellipse(bx, by - 6, 15, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      // 2.5D Pitched Canvas Awning Roof
+      const roofY = top - 66;
+      ctx.fillStyle = tierLvl >= 3 ? '#7c3322' : '#613c22';
+      ctx.beginPath();
+      ctx.moveTo(left - 14, roofY + 8);
+      ctx.lineTo(cx, roofY - 26);
+      ctx.lineTo(left + w + 24, roofY + 8);
+      ctx.lineTo(left + w + 12, roofY + 16);
+      ctx.lineTo(cx, roofY - 12);
+      ctx.lineTo(left - 4, roofY + 16);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#26140a'; ctx.lineWidth = 2; ctx.stroke();
+
+      // TIER 2+: Colorful Fairy String Lights under Awning!
+      if (tierLvl >= 2 && !isBlackout) {
+        const colors = ['#fde047', '#fb923c', '#f472b6', '#6ee7b7', '#fde047'];
+        for (let i = 0; i < 7; i++) {
+          const lx = left + 12 + (i * (w - 24)) / 6;
+          const ly = roofY + 13 + Math.sin(i * 1.1) * 3;
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // TIER 3+: Warm Neon Sign "ANGKRINGAN"
+      if (tierLvl >= 3 && !isBlackout) {
+        drawRoundRect(cx - 44, roofY - 20, 88, 15, 4);
+        ctx.fillStyle = '#2a120a'; ctx.fill();
+        ctx.strokeStyle = isFever ? '#fde047' : '#ff9f43'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#ffe599'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('ANGKRINGAN', cx, roofY - 9.5);
+      }
+
+      // TIER 4: Hanging Red-Gold Lanterns on sides
+      if (tierLvl >= 4 && !isBlackout) {
+        [left - 2, left + w + 12].forEach((lx) => {
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.ellipse(lx, roofY + 24, 6, 8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.2; ctx.stroke();
+        });
+      }
+
+      // Swinging Tungsten Light Bulb & Warm Volumetric Halo
+      if (!isBlackout) {
+        const bxL = cx + sway, byL = roofY + 24;
+        ctx.strokeStyle = '#c9a67a'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, roofY - 6); ctx.lineTo(bxL, byL); ctx.stroke();
+        const haloR = isFever ? 135 : 105;
+        const g = ctx.createRadialGradient(bxL, byL, 4, bxL, byL, haloR);
+        g.addColorStop(0, isFever ? 'rgba(255, 224, 102, 0.52)' : 'rgba(255, 214, 120, 0.38)');
+        g.addColorStop(1, 'rgba(245, 166, 35, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bxL, byL, haloR, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff8d1';
+        ctx.beginPath(); ctx.arc(bxL, byL, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function draw25DOrderBubble(g, x, y) {
+      const bw = 96, bh = g.orders.length > 1 ? 46 : 30;
+      const bx = Math.max(6, Math.min(cw - bw - 6, x - bw / 2));
+      const by = Math.max(24, y - 62 - bh);
+
+      // Floating bubble shadow & paper body
+      ctx.fillStyle = g.char.isBoss ? '#fff4cc' : 'rgba(250, 242, 225, 0.96)';
+      ctx.strokeStyle = g.char.isBoss ? '#d97706' : '#7b4e2d';
+      ctx.lineWidth = g.char.isBoss ? 2.2 : 1.5;
+      drawRoundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
+
+      // Pointer triangle
+      ctx.beginPath(); ctx.moveTo(x - 5, by + bh); ctx.lineTo(x + 5, by + bh); ctx.lineTo(x, by + bh + 6); ctx.closePath(); ctx.fill();
+
+      // Orders text
+      ctx.textAlign = 'left';
+      g.orders.forEach((o, idx) => {
+        const m = MENU[o.itemId];
+        const oy = by + 13 + idx * 15;
+        ctx.fillStyle = o.done ? '#1e6b3d' : '#2b1d14';
+        ctx.font = o.done ? 'bold 10px sans-serif' : '700 10px sans-serif';
+        const txt = `${m.icon} ${m.name.slice(0, 11)}${o.done ? ' ✓' : ''}`;
+        ctx.fillText(txt, bx + 6, oy);
+      });
+
+      // Patience bar at bottom of bubble
+      const pPct = Math.max(0, g.patience) / 100;
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.fillRect(bx + 6, by + bh - 6, bw - 12, 3.5);
+      ctx.fillStyle = g.patience > 55 ? '#499b6a' : g.patience > 28 ? '#e69f28' : '#d94f4f';
+      ctx.fillRect(bx + 6, by + bh - 6, (bw - 12) * pPct, 3.5);
+    }
+
+    function draw25DCat(cat) {
+      const x = cat.x * cw, y = cat.y * ch;
+      const bounce = Math.abs(Math.sin(animTime * 9)) * 4;
+      ctx.save();
+      ctx.translate(x, y - bounce);
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.ellipse(0, 10 + bounce, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // Orange body & wagging tail
+      ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-10, 0); ctx.quadraticCurveTo(-20, -10 + Math.sin(animTime * 10) * 4, -15, -16); ctx.stroke();
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.ellipse(0, 0, 13, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+      // Head & ears
+      ctx.beginPath(); ctx.arc(10, -7, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(5, -13); ctx.lineTo(7, -20); ctx.lineTo(11, -14); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(11, -14); ctx.lineTo(15, -20); ctx.lineTo(17, -12); ctx.fill();
+      // Eyes
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath(); ctx.arc(13, -8, 1.5, 0, Math.PI * 2); ctx.fill();
+      // Tap prompt pill
+      if (!cat.happy) {
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('TAP! 🐟', 4, -24);
+      }
+      ctx.restore();
+    }
+
+    function drawFrame(now) {
+      requestAnimationFrame(drawFrame);
+      if (now - lastDraw < 40) return; // Cool 25 FPS cap (smooth animation, zero overheating!)
+      const dt = Math.min(0.1, (now - lastDraw) / 1000);
+      lastDraw = now;
+      animTime += dt;
+
+      const isBlackout = chaosEvent?.type === 'blackout';
+      const isFever = feverLeft > 0;
+      const isRaining = weather.id === 'gerimis' && phase === 'live';
+
+      // 1. Night Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, ch);
+      if (isBlackout) { sky.addColorStop(0, '#07090f'); sky.addColorStop(1, '#0e111a'); }
+      else if (state.theme === 'malioboro') { sky.addColorStop(0, '#1d1419'); sky.addColorStop(1, '#2b1e1c'); }
+      else { sky.addColorStop(0, '#121a2e'); sky.addColorStop(0.6, '#21263a'); sky.addColorStop(1, '#181a24'); }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, cw, ch);
+
+      // Twinkling stars
+      if (!isBlackout) {
+        ctx.fillStyle = 'rgba(255, 236, 185, 0.55)';
+        for (let i = 0; i < 14; i++) {
+          const sx = ((i * 73 + 29) % 100) / 100 * cw;
+          const sy = ((i * 41 + 13) % 36) / 100 * ch;
+          const r = 1 + Math.sin(animTime * 2 + i) * 0.6;
+          ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // 2. Distant Javanese Shophouses Silhouette (2.5D depth backdrop)
+      ctx.fillStyle = isBlackout ? '#0b0d14' : '#1a1f2e';
+      ctx.fillRect(0, ch * 0.28, cw * 0.24, ch * 0.34);
+      ctx.fillRect(cw * 0.76, ch * 0.25, cw * 0.24, ch * 0.37);
+      if (!isBlackout) {
+        ctx.fillStyle = 'rgba(245, 180, 75, 0.38)';
+        ctx.fillRect(cw * 0.04, ch * 0.35, 18, 22);
+        ctx.fillRect(cw * 0.13, ch * 0.35, 18, 22);
+        ctx.fillRect(cw * 0.82, ch * 0.33, 20, 22);
+        ctx.fillRect(cw * 0.90, ch * 0.33, 20, 22);
+      }
+
+      // 3. 2.5D Perspective Sidewalk & Wet Asphalt Road
+      ctx.fillStyle = isBlackout ? '#101218' : '#26242c';
+      ctx.fillRect(0, ch * 0.58, cw, ch * 0.22); // Sidewalk
+      ctx.fillStyle = isBlackout ? '#0a0c12' : '#161822';
+      ctx.fillRect(0, ch * 0.80, cw, ch * 0.20); // Road
+      // Perspective sidewalk tile lines
+      ctx.strokeStyle = 'rgba(255,230,190,0.07)'; ctx.lineWidth = 1;
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath(); ctx.moveTo(cw * 0.5 + i * 70, ch * 0.58); ctx.lineTo(cw * 0.5 + i * 115, ch * 0.80); ctx.stroke();
+      }
+      // Warm puddle reflection on road
+      if (!isBlackout) {
+        ctx.fillStyle = isFever ? 'rgba(251, 191, 36, 0.22)' : 'rgba(245, 166, 35, 0.12)';
+        ctx.beginPath(); ctx.ellipse(cw * 0.5, ch * 0.89, cw * 0.3, 14, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 4. 2.5D Angkringan Wooden Cart
+      draw25DCart(state.tier || 1, isBlackout, isFever);
+
+      // 5. Long Wooden Customer Bench in Foreground (2.5D)
+      const benchY = ch * 0.81;
+      ctx.fillStyle = '#472a16';
+      ctx.fillRect(cw * 0.10, benchY + 6, 8, 14);
+      ctx.fillRect(cw * 0.88, benchY + 6, 8, 14);
+      ctx.fillStyle = '#7d4d2a';
+      drawRoundRect(cw * 0.08, benchY - 2, cw * 0.84, 11, 3); ctx.fill();
+      ctx.fillStyle = '#9e653b';
+      ctx.fillRect(cw * 0.09, benchY - 4, cw * 0.82, 4);
+
+      // 6. Animate & Draw Busker if present
+      if (buskerSprite) {
+        draw25DCharacter({ shirt: '#9c3a2f', skin: '#ebb994', hat: 'beanie', hatCol: '#3d6661' }, buskerSprite.x * cw, buskerSprite.y * ch, 0.92, Math.sin(animTime * 6) * 2, false, 'happy', false);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🎵', buskerSprite.x * cw + Math.sin(animTime * 4) * 6, buskerSprite.y * ch - 46 - (animTime * 12 % 14));
+      }
+
+      // 7. Animate & Draw 2.5D Kucing Oren
+      if (catSprite) {
+        if (!catSprite.happy && Math.abs(catSprite.x - catSprite.targetX) > 0.01) {
+          catSprite.x += Math.sign(catSprite.targetX - catSprite.x) * 0.08 * dt;
+        }
+        draw25DCat(catSprite);
+      }
+
+      // 8. Animate & Draw Active Customers (Walking -> Seated + Bubbles)
+      seats.forEach((g) => {
+        if (!g) return;
+        if (g.state === 'walking') {
+          const dx = g.tx - g.x;
+          if (Math.abs(dx) < 0.015) { g.x = g.tx; g.state = 'seated'; }
+          else g.x += Math.sign(dx) * 0.32 * dt;
+        }
+        const bob = g.state === 'walking' ? Math.abs(Math.sin(animTime * 10)) * -4 : Math.sin(animTime * 2.8 + g.tx * 10) * 1.2;
+        const mood = g.patience < 30 ? 'sad' : 'happy';
+        draw25DCharacter(g.char, g.x * cw, g.y * ch, 1.05, bob, g.state === 'seated', mood, Boolean(g.char.isBoss));
+        if (g.state === 'seated') {
+          draw25DOrderBubble(g, g.x * cw, g.y * ch);
+        }
+      });
+
+      // 9. Leaving Guests Walking Away
+      for (let i = leavingGuests.length - 1; i >= 0; i--) {
+        const lg = leavingGuests[i];
+        lg.x += lg.vx * dt;
+        draw25DCharacter(lg.char, lg.x * cw, lg.y * ch, 1.0, Math.abs(Math.sin(animTime * 11)) * -4, false, lg.happy ? 'happy' : 'sad', Boolean(lg.char.isBoss));
+        if (lg.x < -0.12 || lg.x > 1.12) leavingGuests.splice(i, 1);
+      }
+
+      // 10. Particles (Smoke, Sparks, Coins, Hearts)
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x * cw, p.y * ch, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 11. Floating Money / Bonus Popups
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        const f = floatTexts[i];
+        f.y -= 0.14 * dt; f.life -= 0.85 * dt;
+        if (f.life <= 0) { floatTexts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, f.life);
+        ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#000'; ctx.fillText(f.text, f.x * cw + 1, f.y * ch + 1);
+        ctx.fillStyle = f.color; ctx.fillText(f.text, f.x * cw, f.y * ch);
+      }
+      ctx.globalAlpha = 1;
+
+      // 12. 2.5D Raindrops
+      if (isRaining) {
+        ctx.strokeStyle = 'rgba(185, 215, 255, 0.45)'; ctx.lineWidth = 1.2;
+        for (const d of rainDrops) {
+          d.y += d.v * dt; d.x -= 0.12 * dt;
+          if (d.y > 1) { d.y = 0; d.x = Math.random(); }
+          if (d.x < 0) d.x = 1;
+          ctx.beginPath(); ctx.moveTo(d.x * cw, d.y * ch); ctx.lineTo(d.x * cw - 4, d.y * ch + 12); ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawFrame);
+
+    /* ========================================================================
+       5. DOM HUD & STATION RENDERERS
        ======================================================================== */
     function applyTheme() {
       const f = document.body.classList.contains('fever-on');
@@ -924,15 +1362,10 @@
       const cEl = document.getElementById('hud-combo');
       const evEl = document.getElementById('stage-event');
       if (feverLeft > 0) {
-        cEl.className = 'chip fever';
-        cEl.textContent = `🔥 FEVER 2X (${Math.ceil(feverLeft)}s)`;
-        cEl.classList.remove('hidden');
-        evEl.textContent = `🔥 DEMAM MALAM 2X (${Math.ceil(feverLeft)}s)`;
-        evEl.classList.remove('hidden');
+        cEl.className = 'chip fever'; cEl.textContent = `🔥 FEVER 2X (${Math.ceil(feverLeft)}s)`; cEl.classList.remove('hidden');
+        evEl.textContent = `🔥 DEMAM MALAM 2X (${Math.ceil(feverLeft)}s)`; evEl.classList.remove('hidden');
       } else if (combo >= 2) {
-        cEl.className = 'chip combo';
-        cEl.textContent = `🔥 COMBO x${combo}`;
-        cEl.classList.remove('hidden');
+        cEl.className = 'chip combo'; cEl.textContent = `🔥 COMBO x${combo}`; cEl.classList.remove('hidden');
         if (buskerBuffLeft > 0) { evEl.textContent = '🎸 Musik Pengamen (+15% Tip)'; evEl.classList.remove('hidden'); }
         else evEl.classList.add('hidden');
       } else {
@@ -954,31 +1387,13 @@
 
     function renderChaos() {
       const slot = document.getElementById('chaos-slot');
-      const stage = document.getElementById('stage-box');
-      stage.classList.toggle('is-blackout', chaosEvent?.type === 'blackout');
       if (!chaosEvent) { slot.innerHTML = ''; return; }
-
       if (chaosEvent.type === 'cat') {
-        slot.innerHTML = `
-          <div class="chaos-banner">
-            <div><div class="chaos-title">🐱 KUCING OREN NYOLONG SATE! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Cepat kasih ikan biar nggak nyolong &amp; dapat tip +Rp 15.000!</div></div>
-            <div class="chaos-btns"><button type="button" data-chaos="feed" class="cbtn">🐟 Kasih Ikan!</button></div>
-          </div>`;
+        slot.innerHTML = `<div class="chaos-banner"><div><div class="chaos-title">🐱 KUCING OREN NYOLONG SATE! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Tap kucingnya atau tombol ini → +Rp 15.000!</div></div><button type="button" data-chaos="feed" class="cbtn">🐟 Kasih Ikan!</button></div>`;
       } else if (chaosEvent.type === 'blackout') {
-        slot.innerHTML = `
-          <div class="chaos-banner blackout">
-            <div><div class="chaos-title">⚡ MATI LAMPU MENDADAK! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Kesabaran pembeli turun cepat! Tarik genset <strong>${chaosEvent.tapsLeft}x lagi</strong>!</div></div>
-            <div class="chaos-btns"><button type="button" data-chaos="gen" class="cbtn">🔌 Tarik Genset (${chaosEvent.tapsLeft})</button></div>
-          </div>`;
+        slot.innerHTML = `<div class="chaos-banner blackout"><div><div class="chaos-title">⚡ MATI LAMPU! (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Tarik genset <strong>${chaosEvent.tapsLeft}x lagi</strong>!</div></div><button type="button" data-chaos="gen" class="cbtn">🔌 Tarik Genset (${chaosEvent.tapsLeft})</button></div>`;
       } else {
-        slot.innerHTML = `
-          <div class="chaos-banner busker">
-            <div><div class="chaos-title">🎸 Pengamen Jalanan Mampir (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Kasih Rp 5.000 → semua pembeli +30% sabar &amp; +15% tip!</div></div>
-            <div class="chaos-btns">
-              <button type="button" data-chaos="skip" class="cbtn sec">Lewati</button>
-              <button type="button" data-chaos="pay" class="cbtn" ${state.cash < 5000 ? 'disabled' : ''}>💵 Kasih Rp 5.000</button>
-            </div>
-          </div>`;
+        slot.innerHTML = `<div class="chaos-banner busker"><div><div class="chaos-title">🎸 Pengamen Mampir (<span id="chaos-timer">${Math.ceil(chaosEvent.timer)}s</span>)</div><div class="chaos-desc">Kasih Rp 5.000 → +30% sabar &amp; +15% tip!</div></div><div style="display:flex;gap:5px;"><button type="button" data-chaos="skip" class="cbtn sec">Lewati</button><button type="button" data-chaos="pay" class="cbtn" ${state.cash < 5000 ? 'disabled' : ''}>💵 Rp 5.000</button></div></div>`;
       }
     }
 
@@ -997,22 +1412,8 @@
       document.getElementById('btn-emergency').textContent = state.vip ? '👑 Restok' : '📺 Restok';
       document.getElementById('btn-end-early').classList.toggle('hidden', phase !== 'live');
       document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
-      document.getElementById('stage-box').classList.toggle('is-raining', weather.id === 'gerimis' && phase === 'live');
       renderFeverBadge();
       renderMission();
-    }
-
-    function renderSeats() {
-      document.getElementById('seats-grid').innerHTML = seats.map((g, i) => {
-        if (!g) return `<div class="seat-empty">Bangku ${i + 1}</div>`;
-        const c = g.patience > 55 ? '#499b6a' : g.patience > 28 ? '#e69f28' : '#d94f4f';
-        return `<div class="guest-card ${g.char.isBoss ? 'boss' : ''}">
-          ${g.char.isBoss ? '<div class="boss-badge">👨‍⚖️ BOS KRITIKUS (+💎8)</div>' : ''}
-          <div class="guest-head"><img class="guest-av" src="${g.char.avatar}" alt="${g.char.name}"/><div style="min-width:0;"><div class="guest-name">${g.char.name}</div><div class="guest-role">${g.char.role}</div></div></div>
-          <div class="orders">${g.orders.map((o) => `<div class="ord ${o.done ? 'done' : ''}"><span>${MENU[o.itemId].icon} ${MENU[o.itemId].name}</span>${o.done ? '<span>✓</span>' : ''}</div>`).join('')}</div>
-          <div class="pat-track"><div id="pb-${i}" class="pat-fill" style="width:${Math.max(0, g.patience)}%;background:${c};"></div></div>
-        </div>`;
-      }).join('');
     }
 
     function renderGrill() {
@@ -1045,10 +1446,10 @@
       const md = matchDrink(), sb = document.getElementById('btn-serve-brew');
       sb.disabled = !md; sb.textContent = md ? `${md.icon} Seduh & Sajikan ${md.name}` : '☕ Pilih Bahan Sesuai Resep';
     }
-    function renderAll() { renderHud(); renderChaos(); renderSeats(); renderGrill(); renderStations(); }
+    function renderAll() { renderHud(); renderChaos(); renderGrill(); renderStations(); }
 
     /* ========================================================================
-       5. MODALS (Prep, Business Tiers, Story, Recap, Rewarded Ad, Upgrades, Shop)
+       6. MODALS
        ======================================================================== */
     const mroot = document.getElementById('modal-root');
     function closeM(res = true) { mroot.innerHTML = ''; if (res && phase === 'live') paused = false; }
@@ -1077,7 +1478,7 @@
       if (phase === 'live') paused = true;
       const cur = state.tier || 1;
       mroot.innerHTML = `<div class="backdrop"><div class="mcard">
-        <div class="mhead"><div><h2>🏪 Naik Kelas Usaha &amp; Ekspansi</h2><div class="psub">Kas: <strong style="color:#9be0b1;">${rp(state.cash)}</strong> • Reputasi: <strong>⭐ ${state.rep}</strong></div></div><button id="tc" type="button" class="xbtn">✕</button></div>
+        <div class="mhead"><div><h2>🏪 Naik Kelas Usaha &amp; Visual 2.5D</h2><div class="psub">Kas: <strong style="color:#9be0b1;">${rp(state.cash)}</strong> • Reputasi: <strong>⭐ ${state.rep}</strong></div></div><button id="tc" type="button" class="xbtn">✕</button></div>
         <div class="grid2">${BUSINESS_TIERS.map((t) => {
           const owned = cur >= t.level, isNext = t.level === cur + 1;
           const canBuy = isNext && state.cash >= t.price && state.rep >= t.minRep;
@@ -1095,13 +1496,12 @@
       </div></div>`;
       mroot.querySelector('#tc').onclick = () => toPrep ? openPrep() : closeM(true);
       mroot.querySelectorAll('[data-tier-up]').forEach((b) => b.onclick = () => {
-        const lvl = Number(b.dataset.tierUp);
-        const t = BUSINESS_TIERS.find((x) => x.level === lvl);
+        const lvl = Number(b.dataset.tierUp), t = BUSINESS_TIERS.find((x) => x.level === lvl);
         if (!t || state.tier !== lvl - 1 || state.cash < t.price || state.rep < t.minRep) return;
         state.cash -= t.price; state.tier = lvl;
         if (t.unlockMenu === 'sate_kulit') state.stock.sate_kulit = (state.stock.sate_kulit || 0) + 6;
-        saveState(); audio.play('fever');
-        toast(`🎉 SELAMAT! Usahamu naik kelas menjadi ${t.name}!`, 'fever');
+        saveState(); audio.play('fever'); spawnParticles(0.5, 0.35, '#fde047', 16, 'spark');
+        toast(`🎉 SELAMAT! Naik kelas ke ${t.name}!`, 'fever');
         renderAll(); openTierModal(toPrep);
       });
     }
@@ -1199,7 +1599,7 @@
       if (tab === 'iap') {
         body = `<div class="grid2">${SHOP_PRODUCTS.map((p) => { const own = p.oneTime && state.oneTime.includes(p.id); return `<div class="scard ${p.hi ? 'hi' : ''}"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="vip-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-buy="${p.id}" ${own ? 'disabled' : ''} class="btn-primary" style="width:auto;padding:4px 10px;">${own ? '✓ Aktif' : 'Beli'}</button></div></div>`; }).join('')}</div>`;
       } else if (tab === 'donate') {
-        body = `<p class="psub" style="margin:0 0 8px;">Dukung pengembangan cerita warga, menu baru, dan update rutin lewat paket Traktir Developer:</p><div class="grid3">${DONATION_PACKS.map((p) => `<div class="scard pink"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="sup-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-don="${p.id}" class="btn-primary" style="width:auto;padding:4px 10px;">Traktir</button></div></div>`).join('')}</div>`;
+        body = `<p class="psub" style="margin:0 0 8px;">Dukung pengembangan cerita warga, animasi 2.5D baru, dan update rutin:</p><div class="grid3">${DONATION_PACKS.map((p) => `<div class="scard pink"><div><div style="display:flex;justify-content:space-between;"><span>${p.icon}</span><span class="sup-tag">${p.badge}</span></div><div style="font-weight:800;margin-top:3px;">${p.name}</div><div class="psub">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="color:var(--amber-soft);">${rp(p.price)}</strong><button type="button" data-don="${p.id}" class="btn-primary" style="width:auto;padding:4px 10px;">Traktir</button></div></div>`).join('')}</div>`;
       } else if (tab === 'gems') {
         body = `<div class="grid2">${THEMES.map((t) => { const own = state.themes.includes(t.id), act = state.theme === t.id; return `<div class="scard ${act ? 'hi' : ''}"><div><div style="font-weight:800;">🏮 ${t.name}</div><div class="psub">${t.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="color:var(--amber-soft);">${own ? 'Dimiliki' : `💎 ${t.gemPrice}`}</span><button type="button" data-th="${t.id}" ${!own && state.gems < t.gemPrice ? 'disabled' : ''} class="${act ? 'btn-green' : 'btn-primary'}" style="width:auto;padding:4px 10px;">${act ? '✓ Aktif' : own ? 'Pakai' : 'Beli'}</button></div></div>`; }).join('')}<div class="scard"><div><div style="font-weight:800;">💵 Tukar Modal Cepat</div><div class="psub">15 Bara Emas → Rp 65.000 kas usaha.</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="color:var(--amber-soft);">💎 15</span><button id="g2c" type="button" ${state.gems < 15 ? 'disabled' : ''} class="btn-primary" style="width:auto;padding:4px 10px;">Tukar</button></div></div></div>`;
       } else {
@@ -1248,10 +1648,8 @@
         pb.disabled = true; pb.textContent = 'Memproses...';
         setTimeout(() => {
           const r = prod.rewards;
-          if (r.vip) state.vip = true;
-          if (r.supporter) state.supporter = true;
-          if (r.cash) state.cash += r.cash;
-          if (r.gems) state.gems += r.gems;
+          if (r.vip) state.vip = true; if (r.supporter) state.supporter = true;
+          if (r.cash) state.cash += r.cash; if (r.gems) state.gems += r.gems;
           if (r.theme && !state.themes.includes(r.theme)) { state.themes.push(r.theme); state.theme = r.theme; }
           if (prod.oneTime && !state.oneTime.includes(prod.id)) state.oneTime.push(prod.id);
           const id = 'ATM-' + Date.now().toString(36).toUpperCase();
@@ -1266,21 +1664,20 @@
     function openSettings() {
       if (phase === 'live') paused = true;
       mroot.innerHTML = `<div class="backdrop"><div class="mcard" style="max-width:340px;display:flex;flex-direction:column;gap:8px;">
-        <div class="mhead" style="margin-bottom:2px;"><h2>⚙️ Pengaturan (v1.1.0)</h2><button id="xc" type="button" class="xbtn">✕</button></div>
+        <div class="mhead" style="margin-bottom:2px;"><h2>⚙️ Pengaturan (2.5D v2.0)</h2><button id="xc" type="button" class="xbtn">✕</button></div>
         <button id="xtest" type="button" class="btn-primary">🔊 Tes Musik &amp; Suara</button>
         <button id="xrst" type="button" class="btn-sec" style="color:#ffb3b3;border:1px solid rgba(217,79,79,0.5);">Reset Progres ke Malam ke-1</button>
       </div></div>`;
       mroot.querySelector('#xc').onclick = () => closeM(true);
       mroot.querySelector('#xtest').onclick = () => { state.soundOn = true; audio.setOn(true); saveState(); renderHud(); toast('🔊 Musik & suara aktif!', 'good'); };
-      mroot.querySelector('#xrst').onclick = () => { state = defState(); weather = WEATHERS[0]; phase = 'prep'; mission = createMissionForDay(1); if (timer) { clearInterval(timer); timer = null; } initGrill(); applyTheme(); saveState(); renderAll(); openPrep(); };
+      mroot.querySelector('#xrst').onclick = () => { state = defState(); weather = WEATHERS[0]; phase = 'prep'; mission = createMissionForDay(1); if (logicTimer) { clearInterval(logicTimer); logicTimer = null; } initGrill(); applyTheme(); saveState(); renderAll(); openPrep(); };
     }
 
     /* ========================================================================
-       6. EVENTS
+       7. EVENTS
        ======================================================================== */
     document.getElementById('chaos-slot').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-chaos]');
-      if (b) handleChaosAction(b.dataset.chaos);
+      const b = e.target.closest('[data-chaos]'); if (b) handleChaosAction(b.dataset.chaos);
     });
     document.getElementById('etalase-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-et]'); if (!b || phase !== 'live' || paused) return;
@@ -1293,6 +1690,7 @@
       const m = MENU[b.dataset.pg]; if ((state.stock[m.stockKey] || 0) <= 0) return toast(`Stok ${m.name} habis!`, 'warn');
       const emp = grill.findIndex((x) => !x); if (emp === -1) return toast('Panggangan penuh!', 'warn');
       state.stock[m.stockKey]--; grill[emp] = { itemId: m.id, progress: 6, burnt: false, stage: 'cook' };
+      spawnParticles(0.63, 0.48, '#ff8833', 6, 'spark');
       audio.play('sizzle'); renderGrill(); renderStations();
     });
     document.getElementById('grill-bed').addEventListener('click', (e) => {
@@ -1313,12 +1711,17 @@
     document.getElementById('btn-fan').onclick = () => {
       if (phase !== 'live' || paused) return; let hit = false;
       grill.forEach((s, i) => { if (s && !s.burnt) { s.progress = Math.min(99, s.progress + 12); const f = document.getElementById('gf-' + i); if (f) f.style.width = s.progress + '%'; hit = true; } });
-      if (hit) audio.play('sizzle'); else toast('Taruh sate dulu!');
+      if (hit) {
+        spawnParticles(0.63, 0.48, '#fbbf24', 12, 'spark');
+        audio.play('sizzle');
+      } else toast('Taruh sate dulu!');
     };
     document.getElementById('ing-grid').addEventListener('click', (e) => {
       const b = e.target.closest('[data-ing]'); if (!b || phase !== 'live' || paused) return;
       const id = b.dataset.ing; if (cup.includes(id) || cup.length >= 4) return;
-      cup.push(id); if (id === 'arang') { audio.play('sizzle'); toast('🔥 CESSS! Bara arang dicelupkan!', 'good'); } else audio.play('click');
+      cup.push(id);
+      if (id === 'arang') { spawnParticles(0.51, 0.48, '#ff7336', 10, 'spark'); audio.play('sizzle'); toast('🔥 CESSS! Bara arang dicelupkan!', 'good'); }
+      else audio.play('click');
       renderStations();
     });
     document.getElementById('btn-clear-cup').onclick = () => { cup = []; audio.play('click'); renderStations(); };
