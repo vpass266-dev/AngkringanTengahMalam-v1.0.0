@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="rBg" cx="62%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#4e3422"/>
+      <stop offset="55%" stop-color="#2a222a"/>
+      <stop offset="100%" stop-color="#171923"/>
+    </radialGradient>
+    <radialGradient id="rLight" cx="72%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1c6a0"/>
+      <stop offset="100%" stop-color="#d59a73"/>
+    </linearGradient>
+    <linearGradient id="rJacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d99b38"/>
+      <stop offset="100%" stop-color="#9e6518"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#rBg)"/>
+  <circle cx="242" cy="74" r="34" fill="#ffbe55" opacity="0.22"/>
+  <circle cx="72" cy="112" r="22" fill="#ffbe55" opacity="0.16"/>
+  <rect width="320" height="320" fill="url(#rLight)"/>
+  <!-- Hair back -->
+  <path d="M84 134 C82 70, 128 48, 162 50 C204 52, 238 82, 236 142 C236 184, 224 212, 210 222 L106 222 C90 212, 84 182, 84 134 Z" fill="#231c1d"/>
+  <!-- Shoulders & Mustard Jacket -->
+  <path d="M52 320 C58 250, 96 226, 160 226 C224 226, 262 250, 268 320 Z" fill="url(#rJacket)" stroke="#2c1d12" stroke-width="4"/>
+  <!-- Inner cream top -->
+  <path d="M124 228 L160 286 L196 228 Z" fill="#f7eedc"/>
+  <!-- Collar lapels -->
+  <path d="M114 230 L146 286 L124 294 L98 242 Z" fill="#b87920" stroke="#2c1d12" stroke-width="3"/>
+  <path d="M206 230 L174 286 L196 294 L222 242 Z" fill="#e6ac4b" stroke="#2c1d12" stroke-width="3"/>
+  <!-- Neck -->
+  <rect x="142" y="194" width="36" height="44" rx="14" fill="#cc8f69"/>
+  <!-- Ears -->
+  <ellipse cx="102" cy="148" rx="10" ry="15" fill="#d99e77" stroke="#362217" stroke-width="2.5"/>
+  <ellipse cx="218" cy="148" rx="10" ry="15" fill="#f0c39d" stroke="#362217" stroke-width="2.5"/>
+  <!-- Face -->
+  <path d="M104 128 C104 82, 216 82, 216 128 C216 178, 192 208, 160 208 C128 208, 104 178, 104 128 Z" fill="url(#rSkin)" stroke="#362217" stroke-width="3"/>
+  <!-- Cheeks -->
+  <ellipse cx="126" cy="162" rx="13" ry="7" fill="#e58672" opacity="0.4"/>
+  <ellipse cx="194" cy="162" rx="13" ry="7" fill="#e58672" opacity="0.4"/>
+  <!-- Hair bangs -->
+  <path d="M96 130 C98 76, 134 58, 164 58 C198 58, 224 84, 224 134 C214 106, 198 94, 182 94 C166 94, 152 112, 136 112 C122 112, 110 106, 96 130 Z" fill="#2c2324" stroke="#181213" stroke-width="2.5"/>
+  <!-- Eyebrows -->
+  <path d="M120 124 Q134 117 146 123" fill="none" stroke="#2c1d18" stroke-width="4" stroke-linecap="round"/>
+  <path d="M174 123 Q186 117 200 124" fill="none" stroke="#2c1d18" stroke-width="4" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <ellipse cx="135" cy="144" rx="8.5" ry="9.5" fill="#2a1c17"/>
+  <circle cx="138" cy="141" r="3" fill="#fff6e0"/>
+  <ellipse cx="185" cy="144" rx="8.5" ry="9.5" fill="#2a1c17"/>
+  <circle cx="188" cy="141" r="3" fill="#fff6e0"/>
+  <!-- Stylish round glasses -->
+  <circle cx="135" cy="144" r="20" fill="#ffd98a" fill-opacity="0.1" stroke="#5e3a1a" stroke-width="3.5"/>
+  <circle cx="185" cy="144" r="20" fill="#ffd98a" fill-opacity="0.1" stroke="#5e3a1a" stroke-width="3.5"/>
+  <path d="M155 144 Q160 140 165 144" fill="none" stroke="#5e3a1a" stroke-width="3.5"/>
+  <!-- Nose & Excited Smile -->
+  <path d="M160 151 Q157 159 162 161" fill="none" stroke="#a66f4c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M142 174 Q160 190 178 174 Z" fill="#fff5ea" stroke="#7d3b2c" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Mini Phone Gimbal in corner -->
+  <rect x="234" y="218" width="26" height="44" rx="6" fill="#262c38" stroke="#f0c377" stroke-width="2.5" transform="rotate(-10 247 240)"/>
+  <circle cx="247" cy="232" r="5" fill="#ff6b4a"/>
+  <rect x="242" y="262" width="10" height="46" rx="4" fill="#3a4152"/>
+</svg>

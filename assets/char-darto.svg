@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="dBg" cx="65%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#4d321f"/>
+      <stop offset="55%" stop-color="#252129"/>
+      <stop offset="100%" stop-color="#141720"/>
+    </radialGradient>
+    <linearGradient id="dSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3ae85"/>
+      <stop offset="100%" stop-color="#b87e57"/>
+    </linearGradient>
+    <linearGradient id="dBatik" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c4b2a"/>
+      <stop offset="100%" stop-color="#4a2b17"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#dBg)"/>
+  <circle cx="250" cy="70" r="42" fill="#f5a623" opacity="0.22"/>
+  <!-- Shoulders & Batik Shirt -->
+  <path d="M44 320 C52 246, 94 224, 160 224 C226 224, 268 246, 276 320 Z" fill="url(#dBatik)" stroke="#26150b" stroke-width="4"/>
+  <!-- Subtle Batik motifs -->
+  <g stroke="#d9a15b" stroke-width="2" fill="none" opacity="0.45">
+    <circle cx="105" cy="272" r="10"/><circle cx="105" cy="272" r="3"/>
+    <circle cx="215" cy="272" r="10"/><circle cx="215" cy="272" r="3"/>
+    <circle cx="160" cy="296" r="12"/><circle cx="160" cy="296" r="4"/>
+    <path d="M78 296 L92 284 L106 296"/><path d="M214 296 L228 284 L242 296"/>
+  </g>
+  <!-- Shirt Collar -->
+  <path d="M124 224 L160 264 L196 224" fill="#3a2010" stroke="#26150b" stroke-width="3"/>
+  <path d="M120 226 L154 256 L132 268 L108 238 Z" fill="#8f5833" stroke="#26150b" stroke-width="2.5"/>
+  <path d="M200 226 L166 256 L188 268 L212 238 Z" fill="#a6683f" stroke="#26150b" stroke-width="2.5"/>
+  <!-- Neck -->
+  <rect x="140" y="192" width="40" height="44" rx="14" fill="#b87e57"/>
+  <!-- Ears -->
+  <ellipse cx="99" cy="148" rx="11" ry="16" fill="#be845d" stroke="#362014" stroke-width="2.5"/>
+  <ellipse cx="221" cy="148" rx="11" ry="16" fill="#e0ab82" stroke="#362014" stroke-width="2.5"/>
+  <!-- Face -->
+  <path d="M102 122 C102 78, 218 78, 218 122 C218 178, 194 210, 160 210 C126 210, 102 178, 102 122 Z" fill="url(#dSkin)" stroke="#362014" stroke-width="3"/>
+  <!-- Graying side hair -->
+  <path d="M100 116 C96 132, 98 144, 105 148 L110 114 Z" fill="#4f4a49"/>
+  <path d="M220 116 C224 132, 222 144, 215 148 L210 114 Z" fill="#6b6461"/>
+  <!-- Classic Black Peci Cap -->
+  <path d="M96 112 L106 60 C126 52, 194 52, 214 60 L224 112 C194 102, 126 102, 96 112 Z" fill="#1d1e24" stroke="#0d0e12" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M102 104 C132 95, 188 95, 218 104" fill="none" stroke="#c7954a" stroke-width="2" opacity="0.45"/>
+  <!-- Warm crinkled eyebrows & eyes -->
+  <path d="M118 127 Q133 121 146 127" fill="none" stroke="#473c38" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M174 127 Q187 121 202 127" fill="none" stroke="#473c38" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M123 144 Q134 136 145 144" fill="none" stroke="#291a12" stroke-width="4" stroke-linecap="round"/>
+  <path d="M175 144 Q186 136 197 144" fill="none" stroke="#291a12" stroke-width="4" stroke-linecap="round"/>
+  <!-- Nose -->
+  <path d="M160 144 L156 160 Q160 165 166 160" fill="none" stroke="#8f5d3c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Friendly Mustache & Smile -->
+  <path d="M134 174 Q148 164 160 170 Q172 164 186 174 Q174 179 160 176 Q146 179 134 174 Z" fill="#4b423f"/>
+  <path d="M144 183 Q160 194 176 183" fill="none" stroke="#5e2d20" stroke-width="3" stroke-linecap="round"/>
+</svg>

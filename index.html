@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angkringan Tengah Malam — Game Simulasi Bakar Sate, Wedang & Cerita Warga</title>
+  <meta
+    name="description"
+    content="Mainkan Angkringan Tengah Malam: kelola gerobak angkringan 2D cozy, bakar sate di atas bara arang, racik Kopi Joss & Wedang Jahe, dan dengarkan cerita warga kota!"
+  />
+  <meta name="theme-color" content="#141824" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Angkringan Tengah Malam — Cozy Street Cart & Night Stories" />
+  <meta
+    property="og:description"
+    content="Bakar sate di zona emas, racik Kopi Joss arang, dan bangun angkringan paling hangat di sudut kota!"
+  />
+  <meta property="og:image" content="assets/stage-bg.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icon-192.svg" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Google Fonts: Fraunces (Cozy Display), Plus Jakarta Sans (Modern UI), JetBrains Mono (Rupiah/Timers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body class="theme-klasik">
+  <div id="floating-feedback" class="floating-feedback" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- TOP HUD BAR -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <img src="assets/icon-192.svg" alt="Ikon Lentera Angkringan" class="hud-logo" />
+        <div class="hud-title-group">
+          <h1>Angkringan Tengah Malam</h1>
+          <div class="hud-meta">
+            <span id="hud-day">Malam ke-1</span>
+            <span>•</span>
+            <span id="hud-clock" class="hud-clock">17:30</span>
+            <span id="hud-vip-badge" class="vip-pill hidden">👑 VIP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-chip cash" title="Kas Usaha (Rupiah)">
+          <span>💵</span>
+          <strong id="hud-cash">Rp 95.000</strong>
+        </div>
+        <div class="stat-chip gems" title="Bara Emas (Mata Uang Premium)">
+          <span>💎</span>
+          <strong id="hud-gems">20</strong>
+        </div>
+        <div class="stat-chip" title="Reputasi Angkringan">
+          <span>⭐</span>
+          <strong id="hud-rep">15</strong>
+        </div>
+      </div>
+
+      <nav class="hud-actions" aria-label="Menu Utama">
+        <button id="btn-open-shop" type="button" class="icon-btn shop-cta">🛍️ Toko &amp; VIP</button>
+        <button id="btn-open-upgrades" type="button" class="icon-btn">🛠️ Upgrade</button>
+        <button id="btn-open-stories" type="button" class="icon-btn">📖 Warga</button>
+        <button id="btn-toggle-sound" type="button" class="icon-btn" title="Suara On/Off">🔊</button>
+        <button id="btn-open-settings" type="button" class="icon-btn" title="Pengaturan &amp; Save">⚙️</button>
+      </nav>
+    </header>
+
+    <!-- MAIN GAME AREA -->
+    <main class="game-main">
+      <!-- 2D COZY ANGKRINGAN STAGE -->
+      <section id="stage-card" class="stage-card" aria-label="Panggung Angkringan Malam">
+        <div class="stage-bg"></div>
+        <div class="stage-vignette"></div>
+        <div class="lantern-glow"></div>
+        <div class="rain-layer"></div>
+
+        <div class="stage-top-strip">
+          <div id="stage-weather" class="weather-badge">🌙 Malam Cerah Berbintang</div>
+          <div id="stage-event" class="event-banner hidden">🔥 Rombongan Vlogger Datang!</div>
+        </div>
+
+        <div class="stage-progress-bar" aria-label="Progres Waktu Malam">
+          <div id="night-progress-fill" class="stage-progress-fill"></div>
+        </div>
+
+        <!-- 3 BENCH SEATS FOR CUSTOMERS -->
+        <div id="seats-row" class="seats-row">
+          <div class="seat-slot"><div class="seat-empty">Bangku Kayu 1 — Menunggu pembeli...</div></div>
+          <div class="seat-slot"><div class="seat-empty">Bangku Kayu 2 — Menunggu pembeli...</div></div>
+          <div class="seat-slot"><div class="seat-empty">Bangku Kayu 3 — Menunggu pembeli...</div></div>
+        </div>
+      </section>
+
+      <!-- WARMER TRAY + EMERGENCY RESTOCK STRIP -->
+      <section class="helper-strip" aria-label="Piring Hangat dan Aksi Cepat">
+        <div class="warmer-items">
+          <strong>🍽️ Piring Hangat:</strong>
+          <div id="warmer-tray-list" class="warmer-items">
+            <span class="station-sub">Kosong (sate matang yang belum diambil tersimpan di sini)</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-emergency-restock" type="button" class="btn btn-secondary btn-sm">
+            📺 Restok Darurat Gratis
+          </button>
+          <button id="btn-end-night-early" type="button" class="btn btn-ghost btn-sm hidden">
+            🌙 Tutup Cepat
+          </button>
+        </div>
+      </section>
+
+      <!-- 3 WORKSTATIONS: ETALASE, PANGGANGAN ARANG, RACIK WEDANG/KOPI -->
+      <section class="workstations-grid" aria-label="Stasiun Dapur Angkringan">
+        <!-- STATION 1: ETALASE CEPAT -->
+        <article class="station-panel">
+          <div class="station-head">
+            <h2>🍙 Etalase Gerobak</h2>
+            <span class="station-sub">Klik untuk sajikan langsung</span>
+          </div>
+          <div id="etalase-list" class="etalase-grid"></div>
+        </article>
+
+        <!-- STATION 2: PANGGANGAN ARANG (TIMING MINIGAME) -->
+        <article class="station-panel">
+          <div class="station-head">
+            <h2>🔥 Panggangan Arang</h2>
+            <span class="station-sub">Angkat di zona hijau emas (+35% tip!)</span>
+          </div>
+          <div id="grill-picker" class="grill-picker"></div>
+          <div id="grill-bed" class="grill-bed"></div>
+          <div class="grill-actions-row">
+            <button id="btn-fan-charcoal" type="button" class="fan-btn">💨 Kipas Bara (Percepat Bakar)</button>
+          </div>
+        </article>
+
+        <!-- STATION 3: RACIK WEDANG & KOPI JOSS -->
+        <article class="station-panel">
+          <div class="station-head">
+            <h2>🫖 Racik Wedang &amp; Kopi</h2>
+            <span id="drink-stock-label" class="stock-pill">Stok: 10</span>
+          </div>
+          <div id="brew-recipes" class="brew-recipes-cheat"></div>
+          <div class="brew-cup-box">
+            <div id="cup-contents" class="cup-contents">Cangkir kosong — pilih bahan di bawah</div>
+            <button id="btn-clear-cup" type="button" class="btn btn-ghost btn-sm">Bilas</button>
+          </div>
+          <div id="ingredient-grid" class="ingredient-grid"></div>
+          <div class="brew-footer">
+            <button id="btn-serve-brew" type="button" class="btn btn-primary" style="flex:1;" disabled>
+              ☕ Seduh &amp; Sajikan
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- NON-INTRUSIVE GOOGLE ADSENSE BANNER DOCK -->
+    <aside id="ad-banner-dock" class="ad-banner-dock" aria-label="Area Iklan Google AdSense">
+      <div id="adsense-bottom-slot"></div>
+    </aside>
+
+    <!-- FOOTER (POLICY LINKS REQUIRED FOR ADSENSE & PUBLISHING) -->
+    <footer class="site-footer">
+      <span>© 2026 Angkringan Tengah Malam • Dibuat siap publikasi Web &amp; PWA</span>
+      <div class="footer-links">
+        <a href="about.html">Tentang &amp; Panduan</a>
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="terms.html">Syarat &amp; Ketentuan</a>
+        <a href="ads.txt">ads.txt</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DYNAMIC MODAL ROOT -->
+  <div id="modal-root"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

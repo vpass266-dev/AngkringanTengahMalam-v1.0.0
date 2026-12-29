@@ -1,0 +1,19 @@
+{
+  "name": "Angkringan Tengah Malam",
+  "short_name": "Angkringan",
+  "description": "Game simulasi gerobak angkringan 2D cozy dengan minigame bakar sate, racik Kopi Joss, dan cerita warga malam.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#11151e",
+  "theme_color": "#f5a623",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/icon-192.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

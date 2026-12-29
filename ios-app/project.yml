@@ -1,0 +1,24 @@
+name: AngkringanTengahMalam
+options:
+  bundleIdPrefix: com.angkringan
+  deploymentTarget:
+    iOS: "14.0"
+targets:
+  AngkringanTengahMalam:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Sources
+      - path: www
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.angkringan.tengahmalam
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        SWIFT_VERSION: "5.0"

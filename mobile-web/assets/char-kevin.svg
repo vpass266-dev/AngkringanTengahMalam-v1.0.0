@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="kBg" cx="60%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#483124"/>
+      <stop offset="55%" stop-color="#222330"/>
+      <stop offset="100%" stop-color="#131621"/>
+    </radialGradient>
+    <linearGradient id="kSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edc09b"/>
+      <stop offset="100%" stop-color="#c98e67"/>
+    </linearGradient>
+    <linearGradient id="kFlannel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9c3f32"/>
+      <stop offset="100%" stop-color="#5e221b"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#kBg)"/>
+  <circle cx="246" cy="80" r="36" fill="#ffbe55" opacity="0.22"/>
+  <!-- Acoustic Guitar Neck peeking behind -->
+  <rect x="218" y="42" width="22" height="190" rx="5" fill="#7c4a26" stroke="#2c170b" stroke-width="3" transform="rotate(14 229 130)"/>
+  <rect x="234" y="28" width="32" height="40" rx="6" fill="#593218" stroke="#2c170b" stroke-width="3" transform="rotate(14 250 48)"/>
+  <!-- Shoulders & Flannel -->
+  <path d="M48 320 C56 248, 96 226, 160 226 C224 226, 264 248, 272 320 Z" fill="url(#kFlannel)" stroke="#261310" stroke-width="4"/>
+  <!-- Inner dark tee -->
+  <path d="M132 228 L160 318 L188 228 Z" fill="#232833"/>
+  <!-- Guitar strap -->
+  <path d="M104 234 L212 320 L190 320 L88 242 Z" fill="#d99a4e" stroke="#3b230f" stroke-width="2.5"/>
+  <!-- Neck -->
+  <rect x="142" y="194" width="36" height="42" rx="14" fill="#c78d67"/>
+  <!-- Ears -->
+  <ellipse cx="103" cy="148" rx="10" ry="15" fill="#cc926b" stroke="#362014" stroke-width="2.5"/>
+  <ellipse cx="217" cy="148" rx="10" ry="15" fill="#eab994" stroke="#362014" stroke-width="2.5"/>
+  <!-- Face -->
+  <path d="M105 126 C105 80, 215 80, 215 126 C215 178, 190 208, 160 208 C130 208, 105 178, 105 126 Z" fill="url(#kSkin)" stroke="#362014" stroke-width="3"/>
+  <!-- Wavy Indie Hair -->
+  <path d="M94 134 C92 78, 128 54, 164 56 C204 58, 228 84, 224 136 C214 114, 198 102, 184 106 C172 94, 150 96, 134 110 C118 104, 106 116, 94 134 Z" fill="#231c1b" stroke="#141010" stroke-width="2.5"/>
+  <!-- Cozy Beanie -->
+  <path d="M102 98 C108 54, 140 42, 162 42 C188 42, 214 58, 218 98 C186 86, 134 86, 102 98 Z" fill="#3d605c" stroke="#1c2f2d" stroke-width="3"/>
+  <!-- Eyebrows & Eyes -->
+  <path d="M122 129 Q135 123 148 128" fill="none" stroke="#291c17" stroke-width="4" stroke-linecap="round"/>
+  <path d="M172 128 Q185 123 198 129" fill="none" stroke="#291c17" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="136" cy="145" rx="7.5" ry="8.5" fill="#261914"/>
+  <circle cx="139" cy="142" r="2.8" fill="#fff5de"/>
+  <ellipse cx="184" cy="145" rx="7.5" ry="8.5" fill="#261914"/>
+  <circle cx="187" cy="142" r="2.8" fill="#fff5de"/>
+  <!-- Nose & Gentle Smile -->
+  <path d="M160 148 Q156 158 162 161" fill="none" stroke="#9e6a49" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M144 176 Q160 186 176 174" fill="none" stroke="#6b3425" stroke-width="3" stroke-linecap="round"/>
+</svg>

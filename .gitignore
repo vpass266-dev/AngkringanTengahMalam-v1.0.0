@@ -1,0 +1,8 @@
+# Intermediate build artifacts (keep dist/*.apk)
+android-app/build/
+ios-app/build/
+ios-app/Payload/
+ios-app/www/
+ios-app/*.xcodeproj/
+node_modules/
+.DS_Store

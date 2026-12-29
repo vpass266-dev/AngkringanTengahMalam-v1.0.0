@@ -1,0 +1,10 @@
+{
+  "name": "angkringan-tengah-malam",
+  "version": "1.0.0",
+  "description": "Angkringan Tengah Malam — Game simulasi gerobak angkringan 2D cozy dengan minigame bakar arang, racik wedang, cerita warga malam, integrasi Google AdSense & Toko Pembelian.",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 3000 .",
+    "start": "npx --yes serve -l 3000 ."
+  }
+}

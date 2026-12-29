@@ -1,0 +1,53 @@
+name: Build iOS IPA (Angkringan Tengah Malam)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Stage offline mobile web assets into ios-app/www
+        run: |
+          rm -rf ios-app/www
+          cp -R mobile-web ios-app/www
+
+      - name: Generate Xcode Project
+        working-directory: ios-app
+        run: xcodegen generate
+
+      - name: Build ARM64 iOS App Bundle
+        working-directory: ios-app
+        run: |
+          xcodebuild \
+            -project AngkringanTengahMalam.xcodeproj \
+            -scheme AngkringanTengahMalam \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            build
+
+      - name: Package Installable .ipa (Payload)
+        working-directory: ios-app
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/AngkringanTengahMalam.app Payload/
+          zip -qry AngkringanTengahMalam-v1.0.0.ipa Payload
+
+      - name: Upload .ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AngkringanTengahMalam-iOS-IPA
+          path: ios-app/AngkringanTengahMalam-v1.0.0.ipa
